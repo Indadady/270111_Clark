@@ -18,11 +18,15 @@
     <!-- TM-IP-REG:C-2026-059022 | TourMaker Smart Guidebook | Unauthorized reproduction prohibited -->
     <meta property="og:title" content="강세광님 클락 골프 가이드북">
     <meta property="og:description" content="2027.01.11~15 · 진에어 LJ045/LJ046 · 클락 골프 3박 5일 일정 안내 초안">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://indadady.github.io/270111_Clark/">
     <meta property="og:image" content="https://indadady.github.io/270111_Clark/assets/images/og-thumb.jpg">
-    <meta property="og:image:width" content="1920">
-    <meta property="og:image:height" content="1272">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="필리핀 클락 골프·리조트 전경">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#004098">
+    <link rel="icon" href="assets/images/guidebook-qr.png" type="image/png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>tailwind.config={theme:{extend:{colors:{tm:'#004098', 'tm-dark':'#002d6b'}}}}</script>
@@ -41,7 +45,7 @@
         body { font-family: 'Noto Sans KR', sans-serif; background: #f8fafc; color: #1e293b; word-break: keep-all; }
 
         .hero-bg {
-            background: linear-gradient(rgba(15, 23, 42, 0.35), rgba(0, 64, 152, 0.72)), url('assets/images/hero.jpg');
+            background: linear-gradient(rgba(15, 23, 42, 0.35), rgba(0, 64, 152, 0.72)), url('assets/images/hero.webp');
             background-size: cover; background-position: center; background-attachment: fixed;
         }
         @media(max-width:768px) { .hero-bg { background-attachment: scroll; } }
@@ -52,7 +56,7 @@
         .leaflet-maplibre-gl { z-index: 0 !important; }
         .leaflet-control-zoom { display: none !important; }
         #map-distance {
-            position: absolute; top: 12px; right: 12px; z-index: 450;
+            position: absolute; top: auto; bottom: 14px; right: 12px; z-index: 450;
             min-width: 8rem; max-width: min(54vw, 14rem); text-align: right;
             background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
             border-radius: 14px; padding: 10px 12px;
@@ -117,6 +121,7 @@
 
         .contact-row { display: flex; align-items: center; gap: 0.75rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 0.75rem; padding: 0.875rem 1rem; }
         .contact-badge { flex-shrink: 0; width: 3rem; text-align: center; font-size: 0.65rem; font-weight: 800; background: rgba(0,64,152,.25); color: #93c5fd; padding: 0.35rem 0.25rem; border-radius: 0.5rem; }
+        .nav-link.is-active { color: #004098 !important; font-weight: 800; }
 
         @media screen { #print-area { display: none !important; } }
         @media print {
@@ -127,21 +132,21 @@
             main, body { padding: 0 !important; margin: 0 !important; width: 100% !important; background: #fff !important; }
 
             #print-area { display: block !important; width: 100%; box-sizing: border-box; }
-            .print-page { display: flex; flex-direction: column; min-height: 262mm; }
-            .print-page-2, .print-page-3 { page-break-before: always; break-before: page; }
+            .print-page { display: flex; flex-direction: column; min-height: auto; }
+            .print-page-2 { page-break-before: always; break-before: page; }
             .print-header-top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--tm); padding-bottom: 12px; margin-bottom: 16px; }
             .print-header-top img { height: 40px; }
             .print-doc-no { font-size: 13px; color: #475569; font-weight: 700; }
 
-            .print-title { text-align: center; font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 6px; line-height: 1.35; letter-spacing: -0.03em; }
-            .print-subtitle { text-align: center; font-size: 12.5px; color: #475569; margin: 0 0 14px 0; font-weight: 500; }
+            .print-title { text-align: center; font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 4px; line-height: 1.3; letter-spacing: -0.03em; }
+            .print-subtitle { text-align: center; font-size: 11.5px; color: #475569; margin: 0 0 10px 0; font-weight: 500; }
 
-            .print-overview { display: flex; justify-content: space-between; flex-wrap: nowrap; gap: 10px; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 13.5px; }
+            .print-overview { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; font-size: 12px; }
             .print-overview .label { font-weight: 800; color: var(--tm); margin-right: 6px; }
 
             .tm-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; border: 2px solid #1e293b !important; margin-bottom: 14px; }
-            .tm-table th { border: 1px solid #1e293b !important; background: #f8fafc !important; font-weight: 800; text-align: center; padding: 11px 8px !important; font-size: 14px; color: #0f172a; }
-            .tm-table td { border: 1px solid #1e293b !important; padding: 12px 14px !important; vertical-align: top; word-break: keep-all; line-height: 1.55; font-size: 13px; }
+            .tm-table th { border: 1px solid #1e293b !important; background: #f8fafc !important; font-weight: 800; text-align: center; padding: 7px 6px !important; font-size: 12.5px; color: #0f172a; }
+            .tm-table td { border: 1px solid #1e293b !important; padding: 7px 10px !important; vertical-align: top; word-break: keep-all; line-height: 1.4; font-size: 12px; }
             .tm-table tbody tr { page-break-inside: avoid; break-inside: avoid; }
 
             .tm-col-date { width: 14%; text-align: center; font-weight: 800; background: #f8fafc !important; vertical-align: middle; line-height: 1.55; font-size: 13.5px !important; }
@@ -155,8 +160,8 @@
             .tm-time-tag { display: inline-block; color: var(--tm); font-weight: 800; margin-right: 6px; }
             .tm-highlight { font-weight: 800; color: #0f172a; }
 
-            .tm-desc-list { list-style: none; margin: 6px 0 !important; padding-left: 4px; }
-            .tm-desc-list li { position: relative; padding-left: 14px; margin-bottom: 6px !important; line-height: 1.55; font-size: 13px; }
+            .tm-desc-list { list-style: none; margin: 4px 0 !important; padding-left: 4px; }
+            .tm-desc-list li { position: relative; padding-left: 14px; margin-bottom: 3px !important; line-height: 1.4; font-size: 12px; }
             .tm-desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 5px; color: var(--tm); }
 
             .tm-hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 12px 0 8px 0; }
@@ -178,14 +183,14 @@
 
             .print-credit { margin-top: 10px; padding-top: 8px; text-align: center; }
             .print-credit-text { font-size: 11.5px; color: #475569; font-weight: 500; }
-            .print-checklist { border: 2px solid #1e293b; border-radius: 6px; padding: 14px 16px; background: #fff !important; margin-bottom: 12px; }
-            .print-checklist h2 { font-size: 15px; font-weight: 800; color: var(--tm); margin: 0 0 10px 0; }
-            .print-checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 12.5px; font-weight: 600; }
+            .print-checklist { border: 2px solid #1e293b; border-radius: 6px; padding: 10px 12px; background: #fff !important; margin-bottom: 8px; }
+            .print-checklist h2 { font-size: 13.5px; font-weight: 800; color: var(--tm); margin: 0 0 8px 0; }
+            .print-checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; font-size: 11.5px; font-weight: 600; }
             .print-check-item { display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
             .print-check-box { width: 14px; height: 14px; border: 2px solid var(--tm); border-radius: 2px; flex-shrink: 0; margin-top: 1px; }
             .print-note-list { font-size: 12.5px; color: #334155; line-height: 1.5; margin: 0 0 12px 0; padding-left: 18px; }
-            .print-qr-box { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border: 2px solid #1e293b; border-radius: 6px; background: #f8fafc !important; margin-bottom: 12px; }
-            .print-qr-box img { width: 110px; height: 110px; border: 1px solid #1e293b; background: #fff; flex-shrink: 0; }
+            .print-qr-box { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid #1e293b; border-radius: 6px; background: #f8fafc !important; margin-bottom: 8px; }
+            .print-qr-box img { width: 88px; height: 88px; border: 1px solid #1e293b; background: #fff; flex-shrink: 0; }
             .print-qr-box .qr-copy { font-size: 13.5px; line-height: 1.45; font-weight: 600; }
             .print-qr-box .qr-copy strong { color: var(--tm); font-size: 15px; display: block; margin-bottom: 4px; }
             .print-qr-box .qr-url { color: #475569; font-size: 12px; word-break: break-all; font-weight: 500; margin-top: 6px; }
@@ -225,19 +230,23 @@
                 <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker" class="h-6 md:h-8 w-auto">
                 <span id="d-day-badge" class="bg-tm text-white text-[10px] px-2.5 py-1 rounded-full font-bold shadow-sm animate-pulse">상태 계산중</span>
             </div>
-            <div class="flex-1 overflow-x-auto no-scrollbar ml-4 md:ml-8">
-                <div class="flex items-center space-x-1 md:space-x-3 whitespace-nowrap pr-4 text-sm">
-                    <a href="#home" class="px-3 py-2 font-bold text-slate-600 hover:text-tm rounded-lg">홈</a>
-                    <a href="#highlights" class="px-3 py-2 font-bold text-tm rounded-lg">핵심포인트</a>
-                    <a href="#flight" class="px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg">항공</a>
-                    <a href="#seat-checkin" class="px-3 py-2 font-bold text-sky-700 hover:bg-sky-50 rounded-lg">좌석·체크인</a>
-                    <a href="#map-section" class="px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg">동선</a>
-                    <a href="#schedule" class="px-3 py-2 font-bold text-tm rounded-lg">상세일정</a>
-                    <a href="#hotel" class="px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg">숙소</a>
-                    <a href="#smart-info" class="px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg">여행비서</a>
-                    <a href="#check" class="px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg">준비물</a>
-                    <a href="#contact" class="px-3 py-2 font-bold text-red-600 rounded-lg">연락망</a>
+            <div class="relative flex-1 ml-4 md:ml-8 min-w-0">
+                <div class="overflow-x-auto no-scrollbar">
+                    <div class="flex items-center space-x-1 md:space-x-2 whitespace-nowrap pr-8 text-sm" id="top-nav-links">
+                        <a href="#home" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">홈</a>
+                        <a href="#highlights" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">핵심포인트</a>
+                        <a href="#golf" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">골프정보</a>
+                        <a href="#flight" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">항공</a>
+                        <a href="#seat-checkin" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">좌석·체크인</a>
+                        <a href="#map-section" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">동선</a>
+                        <a href="#schedule" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">상세일정</a>
+                        <a href="#hotel" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">숙소</a>
+                        <a href="#smart-info" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">여행비서</a>
+                        <a href="#check" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">준비물</a>
+                        <a href="#contact" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">연락망</a>
+                    </div>
                 </div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent md:hidden" aria-hidden="true"></div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
                 <button onclick="shareLink()" class="p-2 text-slate-500 hover:text-tm" title="공유"><i class="fa-solid fa-share-nodes text-xl"></i></button>
@@ -264,8 +273,8 @@
             <div class="print-overview">
                 <div><span class="label">일정</span> 2027.01.11(월) ~ 01.15(금) · 3박 5일</div>
                 <div><span class="label">항공</span> 진에어 LJ045 / LJ046</div>
-                <div><span class="label">숙소</span> 풀빌라 또는 호텔 (후보 안내 · 미확정)</div>
-                <div><span class="label">담당</span> 조혁 이사 010-4249-4026</div>
+                <div><span class="label">숙소</span> 호텔·풀빌라 후보 (1인1실 · 미확정)</div>
+                <div><span class="label">인원</span> 4인 단독 · 4싱글</div>
             </div>
 
             <table class="tm-table">
@@ -278,9 +287,9 @@
                             <ul class="tm-desc-list">
                                 <li><strong>[21:35]</strong> 진에어 LJ045 인천 출발</li>
                                 <li><strong>[00:45(+1)]</strong> 클락국제공항 도착 · <strong>현지 가이드 미팅</strong></li>
-                                <li>풀빌라(또는 확정 숙소) 이동 · 체크인 · 휴식</li>
+                                <li>숙소 이동 · 체크인 · 휴식</li>
                             </ul>
-                            <hr class="tm-hotel-divider"><div class="tm-hotel-info">🏡 풀빌라 M타운 / 하이클라스 풀빌라 또는 호텔 더케이 그랜드(THE K GRAND) 후보 · 1인1실 기준 안내 초안</div>
+                            <hr class="tm-hotel-divider"><div class="tm-hotel-info">🏡 호텔 더케이 그랜드(THE K GRAND) 또는 풀빌라(M타운·하이클라스) 후보 · 4싱글(1인1실) 안내 초안</div>
                         </td>
                         <td class="tm-col-meal">
                             <div class="tm-meal-wrapper">
@@ -295,9 +304,9 @@
                         <td class="tm-col-desc">
                             <div class="tm-time-flow"><span class="tm-time-tag">골프</span> 로얄센트럴 CC 18홀</div>
                             <ul class="tm-desc-list">
-                                <li>풀빌라 조식</li>
-                                <li><strong>로얄센트럴 CC</strong> 18홀 라운드 (그린피·캐디피·전동카 포함)</li>
-                                <li>풀빌라 복귀 · 자유시간</li>
+                                <li>숙소 조식</li>
+                                <li><strong>로얄센트럴 CC</strong>(구 로얄가든) 18홀 파72 · 앙헬레스 쿳쿳 (그린피·캐디피·전동카 포함)</li>
+                                <li>숙소 복귀 · 자유시간</li>
                             </ul>
                             <hr class="tm-hotel-divider"><div class="tm-hotel-info">🏡 전일정 (3박) 숙박 — 동일 숙소 연박 안내 초안</div>
                         </td>
@@ -312,11 +321,11 @@
                     <tr class="tm-day-divider">
                         <td class="tm-col-date">3일차<br><span class="text-[9px] text-slate-500 font-normal">1/13(수)</span><br><br>클락</td>
                         <td class="tm-col-desc">
-                            <div class="tm-time-flow"><span class="tm-time-tag">골프</span> 썬밸리 CC 18홀</div>
+                            <div class="tm-time-flow"><span class="tm-time-tag">골프</span> 디하이츠 CC 18홀</div>
                             <ul class="tm-desc-list">
-                                <li>풀빌라 조식</li>
-                                <li><strong>썬밸리 CC (D'Heights)</strong> 18홀 라운드</li>
-                                <li>풀빌라 복귀 · 자유시간</li>
+                                <li>숙소 조식</li>
+                                <li><strong>디하이츠 CC</strong>(구 썬밸리) 36홀 중 18홀 라운드</li>
+                                <li>숙소 복귀 · 자유시간</li>
                             </ul>
                         </td>
                         <td class="tm-col-meal">
@@ -330,11 +339,11 @@
                     <tr class="tm-day-divider">
                         <td class="tm-col-date">4일차<br><span class="text-[9px] text-slate-500 font-normal">1/14(목)</span><br><br>클락</td>
                         <td class="tm-col-desc">
-                            <div class="tm-time-flow"><span class="tm-time-tag">골프·출국준비</span> 비스타 CC · 공항 이동</div>
+                            <div class="tm-time-flow"><span class="tm-time-tag">골프·출국준비</span> 더 비스타 CC · 공항 이동</div>
                             <ul class="tm-desc-list">
-                                <li>조식</li>
-                                <li><strong>비스타 CC (신규)</strong> 18홀 라운드</li>
-                                <li>자유시간 · <strong>레이트 체크아웃</strong> 후 전용밴 공항 이동 (야간/심야)</li>
+                                <li>숙소 조식</li>
+                                <li><strong>더 비스타 CC</strong>(2026 신규 · 27홀) 18홀 라운드</li>
+                                <li>숙소 정리 · 전용밴으로 클락공항 이동 (심야 LJ046 · 이동 시각·체크아웃 포함 여부는 담당자 안내)</li>
                             </ul>
                         </td>
                         <td class="tm-col-meal">
@@ -365,7 +374,7 @@
                 </tbody>
             </table>
 
-            <p class="print-remarks">포함: 항공·TAX, 풀빌라(1인1실), 조식, 현지인 가이드, 골프(그린피+캐디피+전동카), 컨슈머블, 전용밴 · 불포함: 캐디팁, 중식·석식</p>
+            <p class="print-remarks">포함: 항공·TAX, 숙소(4싱글·1인1실), 조식, 현지인 가이드, 골프(그린피+캐디피+전동카), 컨슈머블, 전용밴 · 불포함: 캐디팁(18홀 $3·3라운드 $9/인 안내), 골프장 보험료, 중식·석식, 여행자보험(개별 가입)</p>
             <p class="print-remarks">항공은 FIT 실시간 기준으로 예약 시점에 따라 변동될 수 있습니다.</p>
 
             <div class="print-contacts">
@@ -390,8 +399,8 @@
                 <div class="print-overview">
                     <div><span class="label">일정</span> 2027.01.11(월) ~ 01.15(금)</div>
                     <div><span class="label">항공</span> 진에어 LJ045 / LJ046</div>
-                    <div><span class="label">숙소</span> 풀빌라·호텔 후보 (안내 초안)</div>
-                    <div><span class="label">담당</span> 조혁 이사 010-4249-4026</div>
+                    <div><span class="label">숙소</span> 호텔·풀빌라 후보 (4싱글)</div>
+                    <div><span class="label">인원</span> 4인 단독 · 4싱글</div>
                 </div>
                 <div class="print-checklist">
                     <h2>□ 필리핀 클락 골프 출발 전 준비물</h2>
@@ -409,7 +418,9 @@
                         <div class="print-check-item"><span class="print-check-box"></span>해외 로밍/eSIM · 담당자 연락처 저장</div>
                         <div class="print-check-item"><span class="print-check-box"></span>여행자보험 증권(모바일) · 항공 E-티켓 캡처</div>
                         <div class="print-check-item"><span class="print-check-box"></span>인천공항 · 출발 최소 2시간 전 도착 권장</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>캐디팁 · 중식·석식 (일정 불포함 · 현장 안내)</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>캐디팁 18홀 $3 (3라운드 $9/인) · 중식·석식 불포함</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>진에어 위탁 15kg 합산(골프백 포함) · 초과 시 항공사 요금</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>여행자보험 개별 가입 증권(상품 불포함)</div>
                     </div>
                 </div>
                 <div class="print-checklist">
@@ -447,6 +458,24 @@
                 <p id="hero-date" class="text-sm md:text-lg text-slate-100 font-medium bg-black/40 px-5 py-2.5 rounded-2xl backdrop-blur-sm border border-white/10 shadow-xl tracking-wide leading-relaxed">
                     2027.01.11(월) ~ 01.15(금) · 진에어 LJ045/LJ046<br>전일정 (3박) 숙박 · 안내 초안
                 </p>
+                <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-2 w-full max-w-3xl text-left">
+                    <div class="bg-black/35 border border-white/15 rounded-2xl px-3 py-2.5 backdrop-blur-sm">
+                        <p class="text-[10px] font-bold text-blue-200 tracking-wide">일정</p>
+                        <p class="text-xs md:text-sm font-bold text-white leading-snug mt-0.5">3박 5일 · 골프 3회</p>
+                    </div>
+                    <div class="bg-black/35 border border-white/15 rounded-2xl px-3 py-2.5 backdrop-blur-sm">
+                        <p class="text-[10px] font-bold text-blue-200 tracking-wide">항공</p>
+                        <p class="text-xs md:text-sm font-bold text-white leading-snug mt-0.5">진에어 LJ045/046</p>
+                    </div>
+                    <div class="bg-black/35 border border-white/15 rounded-2xl px-3 py-2.5 backdrop-blur-sm">
+                        <p class="text-[10px] font-bold text-blue-200 tracking-wide">숙소</p>
+                        <p class="text-xs md:text-sm font-bold text-white leading-snug mt-0.5">호텔·풀빌라 후보</p>
+                    </div>
+                    <div class="bg-black/35 border border-white/15 rounded-2xl px-3 py-2.5 backdrop-blur-sm ring-1 ring-emerald-300/40">
+                        <p class="text-[10px] font-bold text-emerald-200 tracking-wide">인원</p>
+                        <p class="text-xs md:text-sm font-bold text-white leading-snug mt-0.5">4인 단독 · 4싱글</p>
+                    </div>
+                </div>
                 <div class="mt-8 animate-bounce">
                     <a href="#highlights" class="text-white/70 hover:text-white transition-colors"><i class="fa-solid fa-chevron-down text-3xl"></i></a>
                 </div>
@@ -459,31 +488,105 @@
                     <span class="text-tm font-black tracking-widest text-xs uppercase bg-blue-50 px-4 py-1.5 rounded-full">PREMIUM HIGHLIGHTS</span>
                     <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-4">이번 골프 여정의 핵심</h2>
                 </div>
-                <div class="grid md:grid-cols-3 gap-6 mb-12">
-                    <div class="bg-blue-50/50 p-8 rounded-3xl border border-blue-100 shadow-sm ring-2 ring-tm/10">
-                        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-tm text-2xl mb-4 shadow-sm"><i class="fa-solid fa-golf-ball-tee"></i></div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-3">프리미엄 라운드 3회</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">로얄센트럴 CC · 썬밸리 CC · 비스타(신규) CC 각 18홀. 그린피·캐디피·전동카 포함 안내 초안입니다.</p>
+                <div class="grid md:grid-cols-3 gap-5 mb-10">
+                    <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden ring-2 ring-tm/10">
+                        <img src="assets/images/day2-royal.webp" alt="로얄센트럴 CC" class="w-full h-36 object-cover" loading="lazy" width="620" height="395">
+                        <div class="p-5">
+                            <p class="text-[11px] font-extrabold text-tm mb-1">2일차 · 18홀 파72</p>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">로얄센트럴 CC</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">구 로얄가든 · 앙헬레스 쿳쿳. 넓은 페어웨이 파크랜드 코스.</p>
+                            <p class="text-[11px] font-bold text-slate-500 bg-slate-50 rounded-xl px-3 py-2">티타임: 예약 확정 후 안내 (안내 초안)</p>
+                        </div>
+                    </article>
+                    <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <img src="assets/images/day3-sunvalley.webp" alt="디하이츠 CC" class="w-full h-36 object-cover" loading="lazy" width="620" height="395">
+                        <div class="p-5">
+                            <p class="text-[11px] font-extrabold text-amber-700 mb-1">3일차 · 36홀 중 18홀</p>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">디하이츠 CC</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">구 썬밸리 · 산악 밸리 뷰. 외부 식음료 반입 금지.</p>
+                            <p class="text-[11px] font-bold text-slate-500 bg-slate-50 rounded-xl px-3 py-2">일반코스 티 창: 06:00~08:24 / 11:12~13:12<br><span class="font-semibold text-slate-400">※ 실제 티타임은 예약 확정 후 안내</span></p>
+                        </div>
+                    </article>
+                    <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <img src="assets/images/day4-vista.webp" alt="더 비스타 CC" class="w-full h-36 object-cover" loading="lazy" width="620" height="395">
+                        <div class="p-5">
+                            <p class="text-[11px] font-extrabold text-violet-700 mb-1">4일차 · 27홀(2026 신규)</p>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">더 비스타 CC</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">마운틴·레이크·밸리. 2인 1카트 불가(1인 1카트).</p>
+                            <p class="text-[11px] font-bold text-slate-500 bg-slate-50 rounded-xl px-3 py-2">1부 06:30~09:30 · 2부 11:04~14:00<br><span class="font-semibold text-slate-400">※ 실제 티타임은 예약 확정 후 안내</span></p>
+                        </div>
+                    </article>
+                </div>
+                <div class="grid md:grid-cols-3 gap-4 text-sm mb-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                        <h4 class="font-bold text-tm mb-2">구성 요약</h4>
+                        <p class="text-slate-600 leading-relaxed">4인 단독 · 4싱글(1인1실) · 진에어 직항 · 전용밴 · 숙소 후보(호텔·풀빌라)</p>
                     </div>
-                    <div class="bg-blue-50/50 p-8 rounded-3xl border border-blue-100 shadow-sm">
-                        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-emerald-600 text-2xl mb-4 shadow-sm"><i class="fa-solid fa-house-chimney"></i></div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-3">1인1실 풀빌라·호텔 후보</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">전일정 (3박) 숙박 · 풀빌라 또는 호텔 후보 안내. 최종 숙소는 부킹 상황에 따라 안내될 예정입니다.</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                        <h4 class="font-bold text-tm mb-2">포함 안내</h4>
+                        <p class="text-slate-600 leading-relaxed">항공·TAX, 숙소(4싱글), 조식, 현지인 가이드, 골프(그린피+캐디피+전동카), 컨슈머블, 전용밴</p>
                     </div>
-                    <div class="bg-blue-50/50 p-8 rounded-3xl border border-blue-100 shadow-sm">
-                        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-sky-600 text-2xl mb-4 shadow-sm"><i class="fa-solid fa-plane"></i></div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-3">진에어 직항 · 전용밴</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">LJ045/LJ046 인천↔클락. 공항·골프장·숙소 이동은 전용밴으로 연결되는 안내 초안입니다.</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                        <h4 class="font-bold text-rose-700 mb-2">불포함 안내</h4>
+                        <p class="text-slate-600 leading-relaxed">캐디팁(18홀 $3 · 3R $9/인), 골프장 보험료, 중식·석식, 여행자보험(개별 가입), 개인경비</p>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 text-center">항공은 FIT 실시간 기준 · 예약 시점에 따라 변동될 수 있습니다. 취소·변경·환불은 항공·숙소·골프장 규정에 따르며 확정 후 담당자가 안내합니다.</p>
+            </div>
+        </section>
+
+
+        <section id="golf" class="py-16 bg-emerald-50/40 border-t border-emerald-100">
+            <div class="container mx-auto px-4 max-w-5xl">
+                <div class="text-center mb-10">
+                    <span class="text-emerald-800 font-black tracking-widest text-xs uppercase bg-emerald-100 px-4 py-1.5 rounded-full">GOLF GUIDE</span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-4">골프 정보</h2>
+                    <p class="text-sm text-slate-500 mt-2">티타임·규정·부대비용 안내 초안 · 예약·현지 사정에 따라 변동될 수 있습니다</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <p class="text-[11px] font-extrabold text-tm mb-1">2일차</p>
+                        <h3 class="font-bold text-slate-800">로얄센트럴 CC</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">구 로얄가든 · 앙헬레스 쿳쿳 · 18홀 파72</p>
+                        <p class="text-xs font-bold text-slate-500 mt-3">티타임: 예약 확정 후 안내</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <p class="text-[11px] font-extrabold text-amber-700 mb-1">3일차</p>
+                        <h3 class="font-bold text-slate-800">디하이츠 CC <span class="text-xs font-semibold text-slate-400">(구 썬밸리)</span></h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">36홀 · 일반코스 티 창 참고 06:00~08:24 / 11:12~13:12</p>
+                        <p class="text-xs font-bold text-rose-700 mt-3">외부 식음료 반입 금지 (적발 시 플레이 중단)</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <p class="text-[11px] font-extrabold text-violet-700 mb-1">4일차</p>
+                        <h3 class="font-bold text-slate-800">더 비스타 CC</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">27홀(마운틴·레이크·밸리) · 2026 신규 · 1부 06:30~09:30 · 2부 11:04~14:00</p>
+                        <p class="text-xs font-bold text-rose-700 mt-3">2인 1카트 불가 · 슬리퍼 클럽하우스 출입 금지</p>
                     </div>
                 </div>
                 <div class="grid md:grid-cols-2 gap-4 text-sm">
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-                        <h4 class="font-bold text-tm mb-3">포함 안내 (항목명만)</h4>
-                        <p class="text-slate-600 leading-relaxed">항공·TAX, 풀빌라(1인1실), 조식, 현지인 가이드, 골프(그린피+캐디피+전동카), 컨슈머블, 전용밴</p>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                        <h4 class="font-bold text-slate-800 mb-2">캐디팁 · 현장 부대비용</h4>
+                        <ul class="text-slate-600 space-y-2 text-xs md:text-sm leading-relaxed">
+                            <li>· 캐디팁 안내: <strong>18홀 $3</strong> · 3라운드 합계 <strong>$9/인</strong> (견적 기준 · 일정 불포함)</li>
+                            <li>· 골프장별 <strong>보험료 별도</strong> (현장 안내)</li>
+                            <li>· 그린피·캐디피·전동카·컨슈머블은 포함 안내 초안</li>
+                        </ul>
                     </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-                        <h4 class="font-bold text-rose-700 mb-3">불포함 안내</h4>
-                        <p class="text-slate-600 leading-relaxed">캐디팁, 중식·석식, 개인경비. 항공은 FIT 실시간 기준으로 예약 시점에 따라 변동될 수 있습니다.</p>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                        <h4 class="font-bold text-slate-800 mb-2">진에어 골프백 · 위탁</h4>
+                        <ul class="text-slate-600 space-y-2 text-xs md:text-sm leading-relaxed">
+                            <li>· 국제선 무료 위탁 <strong>15kg</strong> (3변 합 203cm)</li>
+                            <li>· 골프백은 별도 스포츠 요금 없이 <strong>위탁 무게에 합산</strong></li>
+                            <li>· 골프백+캐리어는 15kg을 거의 채움 · 초과 시 동남아 구간 참고 요금 사전 약 ₩65,000/5kg · 공항 약 ₩90,000/5kg (항공사 공지 재확인)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                        <h4 class="font-bold text-slate-800 mb-2">여행자보험</h4>
+                        <p class="text-xs md:text-sm text-slate-600 leading-relaxed">본 상품 <strong>불포함</strong>입니다. 개별 가입 후 증권(모바일)을 준비해 주세요. 체크리스트에도 동일하게 안내합니다.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                        <h4 class="font-bold text-slate-800 mb-2">취소 · 변경 · 환불</h4>
+                        <p class="text-xs md:text-sm text-slate-600 leading-relaxed">견적 단계에서는 상세 위약금표가 없습니다. 항공·숙소·골프장 규정이 각각 다르며, <strong>예약 확정 후 담당자가 안내</strong>합니다. 임의 취소 시 발생 비용은 이용자 부담일 수 있습니다.</p>
                     </div>
                 </div>
             </div>
@@ -568,6 +671,14 @@
                         <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100"><p class="font-bold text-slate-800">용량·개수</p><p class="text-xs text-slate-600 mt-1">1인 최대 2개 · 160Wh 초과 불가 · 100~160Wh 카운터 승인</p></div>
                     </div>
                 </div>
+                <div class="mt-5 bg-white rounded-3xl shadow-md border border-sky-100 p-6 md:p-8">
+                    <h3 class="font-extrabold text-slate-800 text-base md:text-lg mb-3"><i class="fa-solid fa-golf-ball-tee text-tm mr-2"></i>진에어 골프백 · 위탁 수하물</h3>
+                    <ul class="text-sm text-slate-700 space-y-2 leading-relaxed">
+                        <li>국제선 무료 위탁 <strong>15kg</strong> (3변 합 203cm) · 골프백은 별도 스포츠 요금 없이 이 무게에 <strong>합산</strong></li>
+                        <li>골프백+캐리어 조합은 15kg을 거의 채우는 경우가 많습니다. 초과 시 동남아 구간 참고: 사전 약 ₩65,000/5kg · 공항 약 ₩90,000/5kg</li>
+                        <li class="text-xs text-slate-500">※ 요금·규정은 항공사 공지·발권 운임에 따라 달라질 수 있으니 출국 전 재확인해 주세요.</li>
+                    </ul>
+                </div>
                 <p class="text-center text-xs text-slate-500 mt-5">※ 항공사 정책·당일 공항 사정에 따라 변동될 수 있습니다.</p>
             </div>
         </section>
@@ -582,8 +693,8 @@
                     <button type="button" onclick="changeMapAndTab('all')" id="btn-map-all" class="map-tab-btn active px-5 py-2 rounded-full text-sm font-bold border bg-tm text-white border-tm shadow-sm">전체 여정</button>
                     <button type="button" onclick="changeMapAndTab('day1')" id="btn-map-day1" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">1일차 입국</button>
                     <button type="button" onclick="changeMapAndTab('day2')" id="btn-map-day2" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">2일차 로얄</button>
-                    <button type="button" onclick="changeMapAndTab('day3')" id="btn-map-day3" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">3일차 썬밸리</button>
-                    <button type="button" onclick="changeMapAndTab('day4')" id="btn-map-day4" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">4일차 비스타</button>
+                    <button type="button" onclick="changeMapAndTab('day3')" id="btn-map-day3" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">3일차 디하이츠</button>
+                    <button type="button" onclick="changeMapAndTab('day4')" id="btn-map-day4" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">4일차 더비스타</button>
                     <button type="button" onclick="changeMapAndTab('day5')" id="btn-map-day5" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">5일차 귀국</button>
                 </div>
                 <div id="map-wrap" class="max-w-5xl mx-auto border border-slate-200 rounded-2xl p-1 shadow-lg bg-white relative z-0">
@@ -631,7 +742,7 @@
                                 <p class="text-sm text-slate-500 mt-1">항공권 발권 후 온라인 체크인 권장</p>
                             </div>
                             <div><h4 class="font-bold">00:45(+1) 클락 도착 · 가이드 미팅</h4><p class="text-sm text-slate-500 mt-1">현지 로컬 가이드 미팅 후 전용밴 이동</p></div>
-                            <div><h4 class="font-bold">풀빌라·호텔 이동 · 체크인 · 휴식</h4><p class="text-sm text-slate-500 mt-1">후보 숙소 1인1실 안내 초안</p></div>
+                            <div><h4 class="font-bold">숙소 이동 · 체크인 · 휴식</h4><p class="text-sm text-slate-500 mt-1">4싱글(1인1실) 후보 숙소 안내 초안</p></div>
                         </div>
                         <div class="flex flex-wrap gap-2 mt-6 text-xs font-bold">
                             <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded">조: 개별</span>
@@ -640,59 +751,59 @@
                         </div>
                     </div>
                     <div id="day2" class="schedule-content hidden p-6 md:p-8">
-                        <h3 class="font-bold text-xl mb-6">2일차 — 로얄센트럴 CC 18홀</h3>
+                        <h3 class="font-bold text-xl mb-6">2일차 — 로얄센트럴 CC(구 로얄가든) 18홀</h3>
                         <div class="relative border-l-2 border-slate-200 ml-4 pl-6 space-y-6">
-                            <div><h4 class="font-bold">풀빌라 조식</h4><p class="text-sm text-slate-500 mt-1">빌라식 조식 후 골프장으로 이동 (약 15분)</p></div>
+                            <div><h4 class="font-bold">숙소 조식</h4><p class="text-sm text-slate-500 mt-1">조식 후 골프장으로 이동 (약 15분)</p></div>
                             <div class="schedule-media">
                                 <div>
                                     <h4 class="font-bold text-lg text-slate-800">로얄센트럴 CC 18홀 라운드</h4>
-                                    <p class="text-sm text-slate-600 mt-2">그린피 · 캐디피 · 전동카 포함 · 컨슈머블 포함 안내 초안</p>
+                                    <p class="text-sm text-slate-600 mt-2">구 로얄가든 · 앙헬레스 쿳쿳 · 18홀 파72 · 그린피·캐디피·전동카 포함 안내 초안</p>
                                 </div>
-                                <img src="assets/images/day2-royal.jpg" alt="로얄센트럴 CC" class="schedule-thumb">
+                                <img src="assets/images/day2-royal.webp" alt="로얄센트럴 CC" class="schedule-thumb" loading="lazy" width="620" height="395">
                             </div>
-                            <div><h4 class="font-bold">풀빌라 이동 후 자유시간</h4><p class="text-sm text-slate-500 mt-1">중식·석식 불포함</p></div>
+                            <div><h4 class="font-bold">숙소 복귀 후 자유시간</h4><p class="text-sm text-slate-500 mt-1">중식·석식 불포함</p></div>
                         </div>
                         <div class="flex flex-wrap gap-2 mt-6 text-xs font-bold">
-                            <span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded">조: 빌라식</span>
+                            <span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded">조: 숙소식</span>
                             <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded">중: 불포함</span>
                             <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded">석: 불포함</span>
                         </div>
                     </div>
                     <div id="day3" class="schedule-content hidden p-6 md:p-8">
-                        <h3 class="font-bold text-xl mb-6">3일차 — 썬밸리 CC 18홀</h3>
+                        <h3 class="font-bold text-xl mb-6">3일차 — 디하이츠 CC(구 썬밸리) 18홀</h3>
                         <div class="relative border-l-2 border-slate-200 ml-4 pl-6 space-y-6">
-                            <div><h4 class="font-bold">풀빌라 조식</h4><p class="text-sm text-slate-500 mt-1">빌라식 조식 후 골프장으로 이동 (약 15분)</p></div>
+                            <div><h4 class="font-bold">숙소 조식</h4><p class="text-sm text-slate-500 mt-1">조식 후 골프장으로 이동 (약 15분)</p></div>
                             <div class="schedule-media">
                                 <div>
-                                    <h4 class="font-bold text-lg text-slate-800">썬밸리 CC (D'Heights) 18홀 라운드</h4>
-                                    <p class="text-sm text-slate-600 mt-2">그린피 · 캐디피 · 전동카 포함 안내 초안</p>
+                                    <h4 class="font-bold text-lg text-slate-800">디하이츠 CC 18홀 라운드</h4>
+                                    <p class="text-sm text-slate-600 mt-2">구 썬밸리 · 36홀 중 18홀 · 티 창 참고 06:00~08:24 / 11:12~13:12 (확정 후 안내) · 외부 식음료 반입 금지</p>
                                 </div>
-                                <img src="assets/images/day3-sunvalley.jpg" alt="썬밸리 CC" class="schedule-thumb">
+                                <img src="assets/images/day3-sunvalley.webp" alt="디하이츠 CC" class="schedule-thumb" loading="lazy" width="620" height="395">
                             </div>
-                            <div><h4 class="font-bold">풀빌라 이동 후 자유시간</h4><p class="text-sm text-slate-500 mt-1">중식·석식 불포함</p></div>
+                            <div><h4 class="font-bold">숙소 복귀 후 자유시간</h4><p class="text-sm text-slate-500 mt-1">중식·석식 불포함</p></div>
                         </div>
                         <div class="flex flex-wrap gap-2 mt-6 text-xs font-bold">
-                            <span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded">조: 빌라식</span>
+                            <span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded">조: 숙소식</span>
                             <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded">중: 불포함</span>
                             <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded">석: 불포함</span>
                         </div>
                     </div>
                     <div id="day4" class="schedule-content hidden p-6 md:p-8">
-                        <h3 class="font-bold text-xl mb-6">4일차 — 비스타 CC · 공항 이동</h3>
+                        <h3 class="font-bold text-xl mb-6">4일차 — 더 비스타 CC · 공항 이동</h3>
                         <div class="relative border-l-2 border-slate-200 ml-4 pl-6 space-y-6">
                             <div><h4 class="font-bold">조식 후 골프장 이동</h4><p class="text-sm text-slate-500 mt-1">약 15분 소요</p></div>
                             <div class="schedule-media">
                                 <div>
-                                    <h4 class="font-bold text-lg text-slate-800">비스타 CC (신규) 18홀 라운드</h4>
-                                    <p class="text-sm text-slate-600 mt-2">그린피 · 캐디피 · 전동카 포함 안내 초안</p>
+                                    <h4 class="font-bold text-lg text-slate-800">더 비스타 CC 18홀 라운드</h4>
+                                    <p class="text-sm text-slate-600 mt-2">2026 신규 · 27홀(마운틴·레이크·밸리) · 1부 06:30~09:30 · 2부 11:04~14:00 (확정 후 안내) · 1인 1카트 · 슬리퍼 클럽하우스 출입 금지</p>
                                 </div>
-                                <img src="assets/images/day4-vista.jpg" alt="비스타 CC" class="schedule-thumb">
+                                <img src="assets/images/day4-vista.webp" alt="더 비스타 CC" class="schedule-thumb" loading="lazy" width="620" height="395">
                             </div>
-                            <div><h4 class="font-bold">풀빌라 자유시간 · 레이트 체크아웃</h4></div>
-                            <div><h4 class="font-bold">클락국제공항으로 이동</h4><p class="text-sm text-slate-500 mt-1">심야 출국 대비 야간/심야 이동</p></div>
+                            <div><h4 class="font-bold">숙소 정리 · 체크아웃</h4><p class="text-sm text-slate-500 mt-1">3박 기준 · 레이트 체크아웃 포함 여부는 확정 후 안내</p></div>
+                            <div><h4 class="font-bold">클락국제공항으로 이동</h4><p class="text-sm text-slate-500 mt-1">심야 LJ046(02:00) 대비 · 이동 시각은 담당자 안내</p></div>
                         </div>
                         <div class="flex flex-wrap gap-2 mt-6 text-xs font-bold">
-                            <span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded">조: 빌라식</span>
+                            <span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded">조: 숙소식</span>
                             <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded">중: 불포함</span>
                             <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded">석: 불포함</span>
                         </div>
@@ -720,7 +831,7 @@
             <div class="container mx-auto px-4 max-w-5xl">
                 <div class="text-center mb-8">
                     <h2 class="text-3xl font-bold text-slate-800">숙박 안내 (안내 초안)</h2>
-                    <p class="text-slate-500 text-sm mt-2">전일정 (3박) · 1인1실 후보 안내</p>
+                    <p class="text-slate-500 text-sm mt-2">전일정 (3박) · 4인 단독 · 4싱글(1인1실) 후보 안내</p>
                 </div>
                 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 md:p-5 mb-8 text-sm font-bold text-amber-950 text-center leading-relaxed">
                     <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-700"></i>
@@ -728,11 +839,11 @@
                 </div>
                 <div class="grid md:grid-cols-2 gap-4 mb-8">
                     <figure class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
-                        <img src="assets/images/hotel.jpg" alt="더케이 그랜드 호텔 실제 전경" class="w-full h-56 md:h-72 object-cover transform hover:scale-105 transition-transform duration-500">
+                        <img src="assets/images/hotel.webp" alt="더케이 그랜드 호텔 실제 전경" class="w-full h-56 md:h-72 object-cover transform hover:scale-105 transition-transform duration-500">
                         <figcaption class="absolute left-3 bottom-3 bg-black/55 text-white text-xs font-bold px-3 py-1.5 rounded-lg backdrop-blur-sm">실제 전경 · THE K GRAND</figcaption>
                     </figure>
                     <figure class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
-                        <img src="assets/images/hotel-room.jpg" alt="더케이 그랜드 호텔 객실" class="w-full h-56 md:h-72 object-cover transform hover:scale-105 transition-transform duration-500">
+                        <img src="assets/images/hotel-room.webp" alt="더케이 그랜드 호텔 객실" class="w-full h-56 md:h-72 object-cover transform hover:scale-105 transition-transform duration-500">
                         <figcaption class="absolute left-3 bottom-3 bg-black/55 text-white text-xs font-bold px-3 py-1.5 rounded-lg backdrop-blur-sm">객실 실제 컷</figcaption>
                     </figure>
                 </div>
@@ -744,7 +855,7 @@
                         <li class="flex items-start gap-2"><i class="fa-solid fa-hotel text-tm mt-0.5"></i> <span>호텔 <strong>더케이 그랜드 (THE K GRAND)</strong> — Lot 1 E Aguinaldo St., Clark Freeport Zone</span></li>
                         <li class="flex items-start gap-2"><i class="fa-solid fa-house-chimney text-emerald-600 mt-0.5"></i> <span>풀빌라 <strong>M타운</strong> / <strong>하이클라스 풀빌라</strong></span></li>
                     </ul>
-                    <p class="text-xs text-slate-500 mt-5">※ 전경·객실은 THE K GRAND 실제 촬영컷 기준이며, 최종 배정 숙소(풀빌라 후보 포함)·객실 타입은 부킹 상황에 따라 안내됩니다. 현지 사정에 따라 변동될 수 있습니다.</p>
+                    <p class="text-xs text-slate-500 mt-5">※ 전경·객실은 THE K GRAND 실제 촬영컷 기준이며, 최종 배정 숙소·객실 타입은 부킹 상황에 따라 안내됩니다. 1/15 02:00 출국 구조상 1/14 밤 객실을 쓰는 3박 기준이며, 레이트 체크아웃·공항 이동 시각은 포함 여부 확정 후 안내합니다.</p>
                 </div>
             </div>
         </section>
@@ -852,10 +963,19 @@
                         <div class="contact-row"><span class="contact-badge">사무실</span><div><p class="font-bold">투어메이커</p><a href="tel:0335622551" class="text-blue-200 font-bold">033-562-2551</a></div></div>
                         <div class="contact-row"><span class="contact-badge">현지</span><div><p class="font-bold">현지 가이드 · 미정</p></div></div>
                     </div>
-                    <div class="bg-white p-8 rounded-3xl border shadow-md">
-                        <h4 class="font-bold text-rose-800 mb-4">주필리핀 대한민국 대사관</h4>
-                        <p class="text-sm font-bold">근무시간 ☎ +63-2-8856-6300</p>
-                        <p class="text-sm font-bold text-rose-600 mt-2">영사콜센터 (24시간) ☎ +82-2-3210-0404</p>
+                    <div class="bg-white p-8 rounded-3xl border shadow-md space-y-3">
+                        <h4 class="font-bold text-rose-800 mb-1">안전 · 긴급 연락</h4>
+                        <div class="text-sm leading-relaxed">
+                            <p class="font-bold text-slate-800">주필리핀 대한민국 대사관</p>
+                            <p class="font-bold mt-1">대표 ☎ <a href="tel:+63288569210" class="text-tm">+63-2-8856-9210</a></p>
+                            <p class="font-bold text-rose-700 mt-1">긴급당직 ☎ <a href="tel:+639178175703" class="text-rose-700">+63-917-817-5703</a></p>
+                            <p class="font-bold text-rose-600 mt-2">영사콜센터(24시간) ☎ <a href="tel:+82232100404">+82-2-3210-0404</a></p>
+                        </div>
+                        <div class="border-t border-slate-100 pt-3 text-sm space-y-1.5">
+                            <p><span class="font-extrabold text-tm">필리핀 경찰</span> ☎ <a href="tel:911" class="font-bold">911</a></p>
+                            <p><span class="font-extrabold text-tm">골프장 프런트</span> · 미정 (라운드 당일 현장 안내)</p>
+                            <p><span class="font-extrabold text-tm">차량 기사</span> · 미정 (전용밴 배정 후 안내)</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1115,10 +1235,10 @@
         const spots = {
             icn: { coords:[37.4602, 126.4407], title:'인천공항', color:'#64748b', icon:'✈️' },
             crk: { coords:[15.1859, 120.5600], title:'클락국제공항', color:'#0ea5e9', icon:'🛬' },
-            villa: { coords:[15.1690, 120.5840], title:'풀빌라·숙소 일대', color:'#004098', icon:'🏡' },
+            villa: { coords:[15.1690, 120.5840], title:'숙소 일대', color:'#004098', icon:'🏡' },
             royal: { coords:[15.1780, 120.5450], title:'로얄센트럴 CC', color:'#10b981', icon:'⛳' },
-            sunvalley: { coords:[15.1865, 120.5380], title:'썬밸리 CC', color:'#f59e0b', icon:'⛳' },
-            vista: { coords:[15.1600, 120.5250], title:'비스타 CC', color:'#8b5cf6', icon:'⛳' }
+            sunvalley: { coords:[15.1865, 120.5380], title:'디하이츠 CC', color:'#f59e0b', icon:'⛳' },
+            vista: { coords:[15.1600, 120.5250], title:'더 비스타 CC', color:'#8b5cf6', icon:'⛳' }
         };
         const LEG_INFO = {
             'icn>crk': { label: 'LJ045 직항', time: '약 4시간 10분\n21:35 → 00:45(+1)' },
@@ -1127,10 +1247,10 @@
         const HOME_KEYS = ['icn'];
         const mapHints = {
             all: '전체 여정 — 인천 ↔ 클락 직항(점선) + 숙소·골프장 전용밴 실제 도로 동선',
-            day1: '1일차 — 인천공항 ✈️ 클락국제공항 → 가이드 미팅 → 풀빌라 체크인',
-            day2: '2일차 — 풀빌라 → 로얄센트럴 CC 18홀 → 풀빌라',
-            day3: '3일차 — 풀빌라 → 썬밸리 CC 18홀 → 풀빌라',
-            day4: '4일차 — 풀빌라 → 비스타 CC 18홀 → 레이트 체크아웃 → 클락공항',
+            day1: '1일차 — 인천공항 ✈️ 클락국제공항 → 가이드 미팅 → 숙소 체크인',
+            day2: '2일차 — 숙소 → 로얄센트럴 CC 18홀 → 숙소',
+            day3: '3일차 — 숙소 → 디하이츠 CC 18홀 → 숙소',
+            day4: '4일차 — 숙소 → 더 비스타 CC 18홀 → 공항 이동',
             day5: '5일차 — 클락국제공항 ✈️ 인천공항 귀국'
         };
         const routes = {
@@ -1427,8 +1547,7 @@
                 placed.add(key);
                 const spot = spots[key];
                 const marker = L.marker(spot.coords, { icon: pinIcon(spot), zIndexOffset: 200, keyboard: false })
-                    .addTo(currentMap)
-                    .bindTooltip(spot.title, { direction: 'top', offset: [0, -16] });
+                    .addTo(currentMap);
                 mapLayers.push(marker);
             };
             const legMaxZoom = (leg) => {
@@ -1681,9 +1800,10 @@
             '멀티 어댑터 (필리핀 220V · A/B/C형)',
             '보조배터리 (투명 지퍼백·절연테이프 / 기내 직접 휴대)',
             '해외 로밍/eSIM · 담당자 연락처 저장',
-            '여행자보험 증권(모바일) · 항공 E-티켓 캡처',
+            '여행자보험 개별 가입 증권(모바일) · 항공 E-티켓 캡처',
+            '진에어 위탁 15kg 합산 확인 (골프백+캐리어)',
             '인천공항 · 출발 최소 2시간 전 도착 권장',
-            '캐디팁 (일정 불포함 · 현장 안내)',
+            '캐디팁 18홀 $3 (3라운드 $9/인 · 불포함)',
             '중식·석식 (일정 불포함 · 개별 또는 현지 안내)'
         ];
         function renderChecklist() {
@@ -1699,6 +1819,22 @@
             }));
         }
         renderChecklist();
+
+        (function initTopNavActive(){
+            const links = [...document.querySelectorAll('#top-nav-links .nav-link')];
+            if (!links.length) return;
+            const map = links.map(a => ({ a, id: (a.getAttribute('href')||'').slice(1) })).filter(x => x.id);
+            const setActive = (id) => {
+                links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id));
+            };
+            setActive('home');
+            const obs = new IntersectionObserver((entries) => {
+                const vis = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+                if (vis && vis.target && vis.target.id) setActive(vis.target.id);
+            }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] });
+            map.forEach(({ id }) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+        })();
+
 
         function promptResetChecklist() { document.getElementById('custom-confirm').classList.remove('hidden'); document.getElementById('custom-confirm').classList.add('flex'); }
         function closeConfirmModal() { document.getElementById('custom-confirm').classList.add('hidden'); document.getElementById('custom-confirm').classList.remove('flex'); }
