@@ -11,7 +11,7 @@
     </script>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>클락 골프 3박 5일 · 투어메이커 스마트 가이드북</title>
     <meta name="description" content="2027.01.11~01.15 필리핀 클락 골프 3박 5일 스마트 가이드북 안내 초안 (TM-270111-CLARK)">
     <meta name="tm-copyright" content="C-2026-059022">
@@ -42,7 +42,8 @@
 
     <style>
         :root { --tm: #004098; --tm-dark: #002d6b; }
-        body { font-family: 'Noto Sans KR', sans-serif; background: #f8fafc; color: #1e293b; word-break: keep-all; }
+        body { font-family: 'Noto Sans KR', sans-serif; background: #f8fafc; color: #1e293b; word-break: keep-all; padding-bottom: 0; }
+        @media (min-width: 769px) { body { padding-bottom: 0 !important; } }
 
         .hero-bg {
             background: linear-gradient(rgba(15, 23, 42, 0.35), rgba(0, 64, 152, 0.72)), url('assets/images/hero.webp');
@@ -122,6 +123,66 @@
         .contact-row { display: flex; align-items: center; gap: 0.75rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 0.75rem; padding: 0.875rem 1rem; }
         .contact-badge { flex-shrink: 0; width: 3rem; text-align: center; font-size: 0.65rem; font-weight: 800; background: rgba(0,64,152,.25); color: #93c5fd; padding: 0.35rem 0.25rem; border-radius: 0.5rem; }
         .nav-link.is-active { color: #004098 !important; font-weight: 800; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+        .sched-tab-scroll { display: flex; flex-wrap: wrap; }
+        .hl-course-scroll { display: grid; gap: 1.25rem; }
+
+        @media (max-width: 768px) {
+            body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+            section { scroll-margin-top: 96px; }
+            body.event-day section { scroll-margin-top: 148px; }
+            header nav.tm-topnav {
+                height: auto; min-height: 0; flex-wrap: wrap; align-items: center;
+                padding-top: 0.5rem; padding-bottom: 0.45rem; gap: 0.35rem 0;
+            }
+            header nav.tm-topnav .tm-nav-brand { width: auto; }
+            header nav.tm-topnav .tm-nav-scroll {
+                order: 3; flex: 0 0 100%; margin-left: 0 !important; width: 100%;
+            }
+            header nav.tm-topnav .tm-nav-actions { margin-left: auto; }
+            #top-nav-links { gap: 0.35rem; padding-bottom: 2px; }
+            #top-nav-links .nav-link {
+                font-size: 12px; line-height: 1.2; padding: 0.45rem 0.75rem;
+                background: #f1f5f9; border-radius: 9999px; font-weight: 700;
+            }
+            #top-nav-links .nav-link.is-active {
+                background: #004098; color: #fff !important;
+            }
+            #home.hero-bg {
+                min-height: auto !important;
+                padding-top: 2.75rem; padding-bottom: 3.25rem;
+            }
+            #home h1 { font-size: 2.5rem !important; }
+            #map { height: 340px; border-radius: 0.85rem; }
+            #map-distance {
+                bottom: 12px; right: 10px; max-width: min(46vw, 10.5rem);
+                padding: 8px 10px; border-radius: 12px;
+            }
+            .map-zoom-btns { left: 10px; bottom: 12px; }
+            .map-zoom-btns button { width: 36px; height: 36px; border-radius: 10px; font-size: 16px; }
+            .map-pin-dot { width: 28px; height: 28px; font-size: 13px; }
+            .map-pin-label {
+                font-size: 9px; max-width: 4.8rem; white-space: normal;
+                text-align: center; line-height: 1.15; padding: 2px 5px;
+            }
+            .map-tab-btn { padding: 0.45rem 0.85rem !important; font-size: 12px !important; }
+            .hl-course-scroll {
+                display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+                gap: 0.85rem; padding-bottom: 0.35rem; margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem;
+                -webkit-overflow-scrolling: touch;
+            }
+            .hl-course-scroll > article {
+                flex: 0 0 min(78vw, 18rem); scroll-snap-align: start;
+            }
+            .sched-tab-scroll {
+                flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+            }
+            .sched-tab-scroll .sched-tab {
+                flex: 0 0 auto; min-width: 4.75rem; padding-left: 0.75rem; padding-right: 0.75rem;
+            }
+            .schedule-thumb { max-width: 100%; }
+            .tm-section-pad { padding-top: 2.75rem !important; padding-bottom: 2.75rem !important; }
+        }
 
         @media screen { #print-area { display: none !important; } }
         @media print {
@@ -197,7 +258,7 @@
         }
     </style>
 </head>
-<body class="antialiased pb-20 md:pb-0 relative tm-secure-select">
+<body class="antialiased relative tm-secure-select">
 
     <!-- [Security Lock Modal] 출발 2주 전 자동 해제형 보안 잠금 (비번: 출발일 MMDD) -->
     <div id="guidebook-lock-modal" class="fixed inset-0 z-[999] hidden items-center justify-center bg-slate-900/90 backdrop-blur-md px-4 no-print" role="dialog" aria-modal="true" aria-labelledby="guidebook-lock-title">
@@ -225,31 +286,31 @@
     </div>
 
     <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 no-print">
-        <nav class="container mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3 shrink-0">
+        <nav class="tm-topnav container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="tm-nav-brand flex items-center gap-2.5 shrink-0">
                 <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker" class="h-6 md:h-8 w-auto">
                 <span id="d-day-badge" class="bg-tm text-white text-[10px] px-2.5 py-1 rounded-full font-bold shadow-sm animate-pulse">상태 계산중</span>
             </div>
-            <div class="relative flex-1 ml-4 md:ml-8 min-w-0">
+            <div class="tm-nav-scroll relative flex-1 ml-4 md:ml-8 min-w-0">
                 <div class="overflow-x-auto no-scrollbar">
                     <div class="flex items-center space-x-1 md:space-x-2 whitespace-nowrap pr-8 text-sm" id="top-nav-links">
                         <a href="#home" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">홈</a>
-                        <a href="#highlights" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">핵심포인트</a>
-                        <a href="#golf" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">골프정보</a>
+                        <a href="#highlights" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">핵심</a>
+                        <a href="#golf" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">골프</a>
                         <a href="#flight" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">항공</a>
-                        <a href="#seat-checkin" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">좌석·체크인</a>
+                        <a href="#seat-checkin" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">좌석</a>
                         <a href="#map-section" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">동선</a>
-                        <a href="#schedule" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">상세일정</a>
+                        <a href="#schedule" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">일정</a>
                         <a href="#hotel" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">숙소</a>
-                        <a href="#smart-info" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">여행비서</a>
+                        <a href="#smart-info" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">비서</a>
                         <a href="#check" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">준비물</a>
                         <a href="#contact" class="nav-link px-3 py-2 font-medium text-slate-600 hover:text-tm rounded-lg shrink-0">연락망</a>
                     </div>
                 </div>
                 <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent md:hidden" aria-hidden="true"></div>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-                <button onclick="shareLink()" class="p-2 text-slate-500 hover:text-tm" title="공유"><i class="fa-solid fa-share-nodes text-xl"></i></button>
+            <div class="tm-nav-actions flex items-center gap-1 shrink-0">
+                <button onclick="shareLink()" class="p-2.5 text-slate-500 hover:text-tm" title="공유" aria-label="공유"><i class="fa-solid fa-share-nodes text-xl"></i></button>
             </div>
         </nav>
         <div id="event-day-bar" class="hidden no-print bg-tm text-white">
@@ -449,13 +510,13 @@
             </div>
         </div>
 
-        <section id="home" class="hero-bg min-h-[88vh] flex items-center justify-center text-center px-4 py-16 relative">
+        <section id="home" class="hero-bg min-h-[72vh] md:min-h-[88vh] flex items-center justify-center text-center px-4 py-12 md:py-16 relative">
             <div class="animate-fade-in-up text-white z-10 w-full max-w-5xl flex flex-col items-center">
-                <p class="text-xs md:text-sm font-bold tracking-[0.28em] text-blue-100 mb-2">TOURMAKER SMART GUIDEBOOK</p>
-                <p class="text-xs md:text-sm font-bold tracking-[0.2em] text-emerald-200 mb-3">필리핀 클락 · 골프 3회 · 3박 5일</p>
+                <p class="text-[10px] md:text-sm font-bold tracking-[0.22em] md:tracking-[0.28em] text-blue-100 mb-1.5 md:mb-2">TOURMAKER SMART GUIDEBOOK</p>
+                <p class="text-[11px] md:text-sm font-bold tracking-[0.14em] md:tracking-[0.2em] text-emerald-200 mb-2 md:mb-3">필리핀 클락 · 골프 3회 · 3박 5일</p>
                 <h1 class="text-4xl md:text-7xl font-black tracking-tight drop-shadow-2xl font-[Nanum Myeongjo] leading-none">클락 골프</h1>
-                <p class="text-xl md:text-3xl font-bold mt-4 mb-3 drop-shadow-xl font-[Nanum Myeongjo] text-blue-100">강세광 전용 · 안내 초안</p>
-                <p id="hero-date" class="text-sm md:text-lg text-slate-100 font-medium bg-black/40 px-5 py-2.5 rounded-2xl backdrop-blur-sm border border-white/10 shadow-xl tracking-wide leading-relaxed">
+                <p class="text-lg md:text-3xl font-bold mt-3 md:mt-4 mb-2.5 md:mb-3 drop-shadow-xl font-[Nanum Myeongjo] text-blue-100">강세광 전용 · 안내 초안</p>
+                <p id="hero-date" class="text-xs md:text-lg text-slate-100 font-medium bg-black/40 px-4 md:px-5 py-2 md:py-2.5 rounded-2xl backdrop-blur-sm border border-white/10 shadow-xl tracking-wide leading-relaxed max-w-[22rem] md:max-w-none">
                     2027.01.11(월) ~ 01.15(금) · 진에어 LJ045/LJ046<br>전일정 (3박) 숙박 · 안내 초안
                 </p>
                 <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-2 w-full max-w-3xl text-left">
@@ -482,13 +543,13 @@
             </div>
         </section>
 
-        <section id="highlights" class="py-16 bg-white -mt-10 rounded-t-3xl relative z-20 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
+        <section id="highlights" class="tm-section-pad py-16 bg-white -mt-8 md:-mt-10 rounded-t-3xl relative z-20 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
             <div class="container mx-auto px-4 max-w-6xl">
-                <div class="text-center mb-10">
+                <div class="text-center mb-7 md:mb-10">
                     <span class="text-tm font-black tracking-widest text-xs uppercase bg-blue-50 px-4 py-1.5 rounded-full">PREMIUM HIGHLIGHTS</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-4">이번 골프 여정의 핵심</h2>
+                    <h2 class="text-2xl md:text-4xl font-bold text-slate-800 mt-3 md:mt-4">이번 골프 여정의 핵심</h2>
                 </div>
-                <div class="grid md:grid-cols-3 gap-5 mb-10">
+                <div class="hl-course-scroll md:grid md:grid-cols-3 mb-8 md:mb-10">
                     <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden ring-2 ring-tm/10">
                         <img src="assets/images/day2-royal.webp" alt="로얄센트럴 CC" class="w-full h-36 object-cover" loading="lazy" width="620" height="395">
                         <div class="p-5">
@@ -536,7 +597,7 @@
         </section>
 
 
-        <section id="golf" class="py-16 bg-emerald-50/40 border-t border-emerald-100">
+        <section id="golf" class="tm-section-pad py-16 bg-emerald-50/40 border-t border-emerald-100">
             <div class="container mx-auto px-4 max-w-5xl">
                 <div class="text-center mb-10">
                     <span class="text-emerald-800 font-black tracking-widest text-xs uppercase bg-emerald-100 px-4 py-1.5 rounded-full">GOLF GUIDE</span>
@@ -592,7 +653,7 @@
             </div>
         </section>
 
-        <section id="flight" class="py-16 bg-slate-50 border-t border-slate-200">
+        <section id="flight" class="tm-section-pad py-16 bg-slate-50 border-t border-slate-200">
             <div class="container mx-auto px-4 max-w-5xl">
                 <div class="text-center mb-10">
                     <span class="text-tm font-black tracking-widest text-xs uppercase"><i class="fa-solid fa-ticket"></i> FLIGHT INFO</span>
@@ -627,7 +688,7 @@
             </div>
         </section>
 
-        <section id="seat-checkin" class="py-16 bg-sky-50/70 border-t border-sky-100">
+        <section id="seat-checkin" class="tm-section-pad py-16 bg-sky-50/70 border-t border-sky-100">
             <div class="container mx-auto px-4 max-w-4xl">
                 <div class="text-center mb-8">
                     <span class="inline-block bg-tm text-white text-xs px-3 py-1 rounded-full font-bold shadow-sm mb-3">JIN AIR · INTERNATIONAL</span>
@@ -683,19 +744,19 @@
             </div>
         </section>
 
-        <section id="map-section" class="py-16 bg-white border-t border-slate-200">
+        <section id="map-section" class="tm-section-pad py-16 bg-white border-t border-slate-200">
             <div class="container mx-auto px-4 max-w-6xl">
                 <div class="text-center mb-8">
                     <span class="text-tm font-black tracking-widest text-xs uppercase">ANIMATED ROUTE MAP</span>
                     <h2 class="text-3xl font-bold text-slate-800 mt-2">한눈에 보는 동선 지도</h2>
                 </div>
-                <div class="flex flex-wrap gap-2 justify-center mb-6">
-                    <button type="button" onclick="changeMapAndTab('all')" id="btn-map-all" class="map-tab-btn active px-5 py-2 rounded-full text-sm font-bold border bg-tm text-white border-tm shadow-sm">전체 여정</button>
-                    <button type="button" onclick="changeMapAndTab('day1')" id="btn-map-day1" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">1일차 입국</button>
-                    <button type="button" onclick="changeMapAndTab('day2')" id="btn-map-day2" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">2일차 로얄</button>
-                    <button type="button" onclick="changeMapAndTab('day3')" id="btn-map-day3" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">3일차 디하이츠</button>
-                    <button type="button" onclick="changeMapAndTab('day4')" id="btn-map-day4" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">4일차 더비스타</button>
-                    <button type="button" onclick="changeMapAndTab('day5')" id="btn-map-day5" class="map-tab-btn px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">5일차 귀국</button>
+                <div class="flex flex-nowrap md:flex-wrap gap-2 justify-start md:justify-center mb-5 md:mb-6 overflow-x-auto no-scrollbar px-1 -mx-1">
+                    <button type="button" onclick="changeMapAndTab('all')" id="btn-map-all" class="map-tab-btn active shrink-0 px-5 py-2 rounded-full text-sm font-bold border bg-tm text-white border-tm shadow-sm">전체 여정</button>
+                    <button type="button" onclick="changeMapAndTab('day1')" id="btn-map-day1" class="map-tab-btn shrink-0 px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">1일차 입국</button>
+                    <button type="button" onclick="changeMapAndTab('day2')" id="btn-map-day2" class="map-tab-btn shrink-0 px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">2일차 로얄</button>
+                    <button type="button" onclick="changeMapAndTab('day3')" id="btn-map-day3" class="map-tab-btn shrink-0 px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">3일차 디하이츠</button>
+                    <button type="button" onclick="changeMapAndTab('day4')" id="btn-map-day4" class="map-tab-btn shrink-0 px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">4일차 더비스타</button>
+                    <button type="button" onclick="changeMapAndTab('day5')" id="btn-map-day5" class="map-tab-btn shrink-0 px-5 py-2 rounded-full text-sm font-bold border bg-white text-slate-600 border-slate-300">5일차 귀국</button>
                 </div>
                 <div id="map-wrap" class="max-w-5xl mx-auto border border-slate-200 rounded-2xl p-1 shadow-lg bg-white relative z-0">
                     <div id="map"></div>
@@ -714,21 +775,21 @@
             </div>
         </section>
 
-        <section id="schedule" class="py-16 bg-slate-50 border-t border-slate-200">
+        <section id="schedule" class="tm-section-pad py-16 bg-slate-50 border-t border-slate-200">
             <div class="container mx-auto px-4 max-w-6xl">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7 md:mb-10">
                     <div class="text-center sm:text-left">
-                        <h2 class="text-3xl font-bold text-slate-800">일자별 상세 일정표</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">일자별 상세 일정표</h2>
                         <p class="text-slate-500 text-sm mt-1">※ 안내 초안 · 현지·항공 사정에 따라 변동될 수 있습니다</p>
                     </div>
                     <div class="text-center sm:text-right shrink-0 no-print">
-                        <button type="button" onclick="handlePrint()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-tm hover:bg-tm-dark text-white text-sm font-bold rounded-xl shadow-sm"><i class="fa-solid fa-print"></i> 일정표 인쇄하기</button>
+                        <button type="button" onclick="handlePrint()" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 sm:py-2.5 bg-tm hover:bg-tm-dark text-white text-sm font-bold rounded-xl shadow-sm"><i class="fa-solid fa-print"></i> 일정표 인쇄하기</button>
                         <p class="md:hidden mt-2 text-xs text-slate-500 leading-relaxed max-w-[16rem] mx-auto sm:ml-auto sm:mr-0">모바일(카카오톡 등)에서는<br>인쇄가 어려울 수 있어요.<br>다른 브라우저나 PC에서 열어 주세요.</p>
                     </div>
                 </div>
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-                    <div class="flex flex-wrap border-b bg-slate-50">
-                        <button type="button" data-day="day1" onclick="changeMapAndTab('day1')" class="sched-tab flex-1 min-w-[88px] py-4 font-bold text-sm text-tm border-b-2 border-tm">1일차<br><span class="text-[10px] font-semibold opacity-80">1/11(월)</span></button>
+                    <div class="sched-tab-scroll flex border-b bg-slate-50 no-scrollbar">
+                        <button type="button" data-day="day1" onclick="changeMapAndTab('day1')" class="sched-tab flex-1 min-w-[88px] py-3.5 md:py-4 font-bold text-sm text-tm border-b-2 border-tm">1일차<br><span class="text-[10px] font-semibold opacity-80">1/11(월)</span></button>
                         <button type="button" data-day="day2" onclick="changeMapAndTab('day2')" class="sched-tab flex-1 min-w-[88px] py-4 font-bold text-sm text-slate-500">2일차<br><span class="text-[10px] font-semibold opacity-80">1/12(화)</span></button>
                         <button type="button" data-day="day3" onclick="changeMapAndTab('day3')" class="sched-tab flex-1 min-w-[88px] py-4 font-bold text-sm text-slate-500">3일차<br><span class="text-[10px] font-semibold opacity-80">1/13(수)</span></button>
                         <button type="button" data-day="day4" onclick="changeMapAndTab('day4')" class="sched-tab flex-1 min-w-[88px] py-4 font-bold text-sm text-slate-500">4일차<br><span class="text-[10px] font-semibold opacity-80">1/14(목)</span></button>
@@ -827,7 +888,7 @@
             </div>
         </section>
 
-        <section id="hotel" class="py-16 bg-white border-t border-slate-200">
+        <section id="hotel" class="tm-section-pad py-16 bg-white border-t border-slate-200">
             <div class="container mx-auto px-4 max-w-5xl">
                 <div class="text-center mb-8">
                     <h2 class="text-3xl font-bold text-slate-800">숙박 안내 (안내 초안)</h2>
@@ -837,13 +898,13 @@
                     <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-700"></i>
                     현재 <strong>호텔·풀빌라 부킹이 매우 타이트</strong>합니다. 후보 숙소 결정을 위해 <strong>빠른 회신</strong>을 부탁드립니다.
                 </div>
-                <div class="grid md:grid-cols-2 gap-4 mb-8">
-                    <figure class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
-                        <img src="assets/images/hotel.webp" alt="더케이 그랜드 호텔 실제 전경" class="w-full h-56 md:h-72 object-cover transform hover:scale-105 transition-transform duration-500">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mb-6 md:mb-8">
+                    <figure class="relative rounded-2xl md:rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+                        <img src="assets/images/hotel.webp" alt="더케이 그랜드 호텔 실제 전경" class="w-full h-48 sm:h-56 md:h-72 object-cover transform hover:scale-105 transition-transform duration-500">
                         <figcaption class="absolute left-3 bottom-3 bg-black/55 text-white text-xs font-bold px-3 py-1.5 rounded-lg backdrop-blur-sm">실제 전경 · THE K GRAND</figcaption>
                     </figure>
-                    <figure class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
-                        <img src="assets/images/hotel-room.webp" alt="더케이 그랜드 호텔 객실" class="w-full h-56 md:h-72 object-cover transform hover:scale-105 transition-transform duration-500">
+                    <figure class="relative rounded-2xl md:rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+                        <img src="assets/images/hotel-room.webp" alt="더케이 그랜드 호텔 객실" class="w-full h-48 sm:h-56 md:h-72 object-cover transform hover:scale-105 transition-transform duration-500">
                         <figcaption class="absolute left-3 bottom-3 bg-black/55 text-white text-xs font-bold px-3 py-1.5 rounded-lg backdrop-blur-sm">객실 실제 컷</figcaption>
                     </figure>
                 </div>
@@ -860,7 +921,7 @@
             </div>
         </section>
 
-        <section id="smart-info" class="py-16 bg-slate-50 border-t border-slate-200">
+        <section id="smart-info" class="tm-section-pad py-16 bg-slate-50 border-t border-slate-200">
             <div class="container mx-auto px-4 max-w-6xl">
                 <h2 class="text-3xl font-bold text-slate-800 text-center mb-10">해외 스마트 여행비서</h2>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
@@ -931,7 +992,7 @@
             </div>
         </div>
 
-        <section id="check" class="py-16 bg-white border-t border-slate-200">
+        <section id="check" class="tm-section-pad py-16 bg-white border-t border-slate-200">
             <div class="container mx-auto px-4 max-w-5xl">
                 <h2 class="text-3xl font-bold text-slate-800 text-center mb-8">필리핀·골프 준비물 &amp; eTravel</h2>
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 mb-8">
@@ -953,7 +1014,7 @@
             </div>
         </section>
 
-        <section id="contact" class="py-16 bg-blue-50 border-t border-blue-100">
+        <section id="contact" class="tm-section-pad py-16 bg-blue-50 border-t border-blue-100">
             <div class="container mx-auto px-4 max-w-6xl">
                 <h2 class="text-3xl font-bold text-slate-800 text-center mb-10">연락망</h2>
                 <div class="grid md:grid-cols-2 gap-6">
@@ -981,7 +1042,7 @@
             </div>
         </section>
 
-        <section id="esg" class="py-16 bg-slate-800 text-white">
+        <section id="esg" class="tm-section-pad py-16 bg-slate-800 text-white">
             <div class="container mx-auto px-4 max-w-5xl">
                 <div class="flex flex-col md:flex-row gap-10 items-center">
                     <div class="md:w-5/12">
@@ -1135,11 +1196,11 @@
         </div>
     </div>
 
-    <div class="md:hidden fixed bottom-0 w-full bg-white/95 backdrop-blur-md border-t border-slate-200 flex justify-around py-2 pb-safe z-50 text-[10px] text-slate-500 font-medium shadow-[0_-10px_20px_-5px_rgba(0,0,0,0.05)] no-print">
-        <a href="#home" class="flex flex-col items-center gap-1 p-2 text-tm"><i class="fa-solid fa-house text-xl mb-0.5"></i>홈</a>
-        <a href="#map-section" class="flex flex-col items-center gap-1 p-2"><i class="fa-solid fa-map-location-dot text-xl mb-0.5"></i>동선</a>
-        <a href="#schedule" class="flex flex-col items-center gap-1 p-2"><i class="fa-regular fa-calendar-days text-xl mb-0.5"></i>일정표</a>
-        <a href="#smart-info" class="flex flex-col items-center gap-1 p-2"><i class="fa-solid fa-wand-magic-sparkles text-xl mb-0.5"></i>여행비서</a>
+    <div id="bottom-tabbar" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 flex justify-around pt-1.5 pb-safe z-50 text-[10px] text-slate-500 font-semibold shadow-[0_-10px_20px_-5px_rgba(0,0,0,0.05)] no-print" style="padding-bottom: calc(0.35rem + env(safe-area-inset-bottom, 0px));">
+        <a href="#home" data-tab="home" class="bottom-tab flex flex-col items-center gap-0.5 px-3 py-2 min-w-[3.5rem] text-tm"><i class="fa-solid fa-house text-lg mb-0.5"></i>홈</a>
+        <a href="#map-section" data-tab="map-section" class="bottom-tab flex flex-col items-center gap-0.5 px-3 py-2 min-w-[3.5rem]"><i class="fa-solid fa-map-location-dot text-lg mb-0.5"></i>동선</a>
+        <a href="#schedule" data-tab="schedule" class="bottom-tab flex flex-col items-center gap-0.5 px-3 py-2 min-w-[3.5rem]"><i class="fa-regular fa-calendar-days text-lg mb-0.5"></i>일정</a>
+        <a href="#contact" data-tab="contact" class="bottom-tab flex flex-col items-center gap-0.5 px-3 py-2 min-w-[3.5rem]"><i class="fa-solid fa-phone text-lg mb-0.5"></i>연락망</a>
     </div>
 
     <script>
@@ -1822,16 +1883,33 @@
 
         (function initTopNavActive(){
             const links = [...document.querySelectorAll('#top-nav-links .nav-link')];
+            const bottomTabs = [...document.querySelectorAll('#bottom-tabbar .bottom-tab')];
             if (!links.length) return;
             const map = links.map(a => ({ a, id: (a.getAttribute('href')||'').slice(1) })).filter(x => x.id);
+            const bottomMap = {
+                home: 'home', highlights: 'home', golf: 'home', flight: 'home', 'seat-checkin': 'home',
+                'map-section': 'map-section',
+                schedule: 'schedule', hotel: 'schedule',
+                'smart-info': 'contact', check: 'contact', contact: 'contact', esg: 'contact'
+            };
             const setActive = (id) => {
                 links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id));
+                const bId = bottomMap[id] || 'home';
+                bottomTabs.forEach(a => {
+                    const match = a.getAttribute('data-tab') === bId;
+                    a.classList.toggle('text-tm', match);
+                    a.classList.toggle('text-slate-500', !match);
+                });
+                const activeLink = links.find(a => a.getAttribute('href') === '#' + id);
+                if (activeLink && activeLink.scrollIntoView) {
+                    activeLink.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+                }
             };
             setActive('home');
             const obs = new IntersectionObserver((entries) => {
                 const vis = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
                 if (vis && vis.target && vis.target.id) setActive(vis.target.id);
-            }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] });
+            }, { rootMargin: '-28% 0px -52% 0px', threshold: [0.08, 0.2, 0.45] });
             map.forEach(({ id }) => { const el = document.getElementById(id); if (el) obs.observe(el); });
         })();
 
