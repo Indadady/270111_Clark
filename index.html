@@ -42,8 +42,11 @@
 
     <style>
         :root { --tm: #004098; --tm-dark: #002d6b; }
+        html, body { overflow-x: hidden; }
         body { font-family: 'Noto Sans KR', sans-serif; background: #f8fafc; color: #1e293b; word-break: keep-all; padding-bottom: 0; }
         @media (min-width: 769px) { body { padding-bottom: 0 !important; } }
+        #smart-info .grid > div { min-width: 0; }
+        #weekly-forecast { max-width: 100%; }
 
         .hero-bg {
             background: linear-gradient(rgba(15, 23, 42, 0.35), rgba(0, 64, 152, 0.72)), url('assets/images/hero.webp');
@@ -1884,6 +1887,7 @@
         (function initTopNavActive(){
             const links = [...document.querySelectorAll('#top-nav-links .nav-link')];
             const bottomTabs = [...document.querySelectorAll('#bottom-tabbar .bottom-tab')];
+            const navScroller = document.querySelector('.tm-nav-scroll .overflow-x-auto') || document.querySelector('#top-nav-links')?.parentElement;
             if (!links.length) return;
             const map = links.map(a => ({ a, id: (a.getAttribute('href')||'').slice(1) })).filter(x => x.id);
             const bottomMap = {
@@ -1891,6 +1895,11 @@
                 'map-section': 'map-section',
                 schedule: 'schedule', hotel: 'schedule',
                 'smart-info': 'contact', check: 'contact', contact: 'contact', esg: 'contact'
+            };
+            const centerNavChip = (activeLink) => {
+                if (!navScroller || !activeLink) return;
+                const left = activeLink.offsetLeft - (navScroller.clientWidth / 2) + (activeLink.offsetWidth / 2);
+                navScroller.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
             };
             const setActive = (id) => {
                 links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id));
@@ -1900,10 +1909,7 @@
                     a.classList.toggle('text-tm', match);
                     a.classList.toggle('text-slate-500', !match);
                 });
-                const activeLink = links.find(a => a.getAttribute('href') === '#' + id);
-                if (activeLink && activeLink.scrollIntoView) {
-                    activeLink.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-                }
+                centerNavChip(links.find(a => a.getAttribute('href') === '#' + id));
             };
             setActive('home');
             const obs = new IntersectionObserver((entries) => {
