@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+_villa_unpack/
+_tmp_golf/
+_prep_assets.py
+_prep_villa.py
