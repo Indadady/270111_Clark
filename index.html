@@ -189,76 +189,66 @@
 
         @media screen { #print-area { display: none !important; } }
         @media print {
-            @page { size: A4 portrait; margin: 10mm 9mm; }
+            @page { size: A4 portrait; margin: 10mm 10mm; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            html, body { background: #fff !important; color: #0f172a !important; height: auto !important; overflow: visible !important; font-family: 'Noto Sans KR', sans-serif; }
-            header, footer, section:not(#print-area), .no-print, #toast, #custom-confirm, #phrase-modal, #event-day-bar, #guidebook-lock-modal { display: none !important; }
+            html, body { background: #fff !important; color: #1e293b !important; margin: 0 !important; padding: 0 !important; width: 100% !important; height: auto !important; overflow: visible !important; font-family: 'Noto Sans KR', sans-serif; }
+            a[href]:after { content: none !important; }
+            header, footer, section, .no-print, #toast, #custom-confirm, #phrase-modal, #event-day-bar, #guidebook-lock-modal, #tm-inquiry-modal { display: none !important; }
             main, body { padding: 0 !important; margin: 0 !important; width: 100% !important; background: #fff !important; }
-
-            #print-area { display: block !important; width: 100%; box-sizing: border-box; }
-            .print-page { display: flex; flex-direction: column; min-height: auto; }
-            .print-page-2 { page-break-before: always; break-before: page; }
-            .print-header-top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--tm); padding-bottom: 12px; margin-bottom: 16px; }
-            .print-header-top img { height: 40px; }
-            .print-doc-no { font-size: 13px; color: #475569; font-weight: 700; }
-
-            .print-title { text-align: center; font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 4px; line-height: 1.3; letter-spacing: -0.03em; }
-            .print-subtitle { text-align: center; font-size: 11.5px; color: #475569; margin: 0 0 10px 0; font-weight: 500; }
-
-            .print-overview { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; font-size: 12px; }
-            .print-overview .label { font-weight: 800; color: var(--tm); margin-right: 6px; }
-
-            .tm-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; border: 2px solid #1e293b !important; margin-bottom: 14px; }
-            .tm-table th { border: 1px solid #1e293b !important; background: #f8fafc !important; font-weight: 800; text-align: center; padding: 7px 6px !important; font-size: 12.5px; color: #0f172a; }
-            .tm-table td { border: 1px solid #1e293b !important; padding: 7px 10px !important; vertical-align: top; word-break: keep-all; line-height: 1.4; font-size: 12px; }
-            .tm-table tbody tr { page-break-inside: avoid; break-inside: avoid; }
-
-            .tm-col-date { width: 14%; text-align: center; font-weight: 800; background: #f8fafc !important; vertical-align: middle; line-height: 1.55; font-size: 13.5px !important; }
-            .tm-col-date .tm-date-sub { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-top: 4px; }
-            .tm-col-date .tm-date-area { display: block; font-size: 12px; font-weight: 700; color: var(--tm); margin-top: 8px; }
-            .tm-col-desc { width: 70%; }
-            .tm-col-meal { width: 16%; text-align: center; vertical-align: middle; }
-
-            .tm-day-divider td { border-top: 2.5px solid var(--tm) !important; }
-            .tm-time-flow { font-size: 13.5px !important; margin-bottom: 8px !important; font-weight: 600; }
-            .tm-time-tag { display: inline-block; color: var(--tm); font-weight: 800; margin-right: 6px; }
-            .tm-highlight { font-weight: 800; color: #0f172a; }
-
-            .tm-desc-list { list-style: none; margin: 4px 0 !important; padding-left: 4px; }
-            .tm-desc-list li { position: relative; padding-left: 14px; margin-bottom: 3px !important; line-height: 1.4; font-size: 12px; }
-            .tm-desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 5px; color: var(--tm); }
-
-            .tm-hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 12px 0 8px 0; }
-            .tm-hotel-info { font-size: 13.5px !important; font-weight: 700; color: #0f172a; }
-
-            .tm-meal-wrapper { display: flex; flex-direction: column; gap: 12px; justify-content: center; height: 100%; text-align: left; padding-left: 4px; }
-            .tm-meal-simple { display: flex; align-items: flex-start; font-size: 13.5px !important; line-height: 1.4; color: #1e293b; }
-            .tm-meal-simple strong { color: var(--tm); margin-right: 4px; width: 22px; flex-shrink: 0; }
-            .tm-meal-menu { display: flex; flex-direction: column; font-weight: 600; }
-
-            .print-remarks { font-size: 12.5px; color: #64748b; text-align: right; font-weight: 500; margin: 4px 0 16px; line-height: 1.5; }
-            .print-footer-box { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #e2e8f0; }
-            .print-footer-box .brand-link { font-size: 12px; color: #6c757d; }
-            .print-footer-box .manager-info { text-align: right; border-left: 3px solid var(--tm); padding-left: 14px; }
-            .print-footer-box .manager-info .names { color: #0f172a; font-weight: 800; font-size: 14.5px; line-height: 1.45; }
-
-            .print-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; padding: 12px 14px; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; font-size: 13px; margin-top: 12px; margin-bottom: 10px; }
-            .print-contacts .pc-role { font-weight: 800; color: var(--tm); margin-right: 4px; }
-
-            .print-credit { margin-top: 10px; padding-top: 8px; text-align: center; }
-            .print-credit-text { font-size: 11.5px; color: #475569; font-weight: 500; }
-            .print-checklist { border: 2px solid #1e293b; border-radius: 6px; padding: 10px 12px; background: #fff !important; margin-bottom: 8px; }
-            .print-checklist h2 { font-size: 13.5px; font-weight: 800; color: var(--tm); margin: 0 0 8px 0; }
-            .print-checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; font-size: 11.5px; font-weight: 600; }
-            .print-check-item { display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
-            .print-check-box { width: 14px; height: 14px; border: 2px solid var(--tm); border-radius: 2px; flex-shrink: 0; margin-top: 1px; }
-            .print-note-list { font-size: 12.5px; color: #334155; line-height: 1.5; margin: 0 0 12px 0; padding-left: 18px; }
-            .print-qr-box { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid #1e293b; border-radius: 6px; background: #f8fafc !important; margin-bottom: 8px; }
-            .print-qr-box img { width: 88px; height: 88px; border: 1px solid #1e293b; background: #fff; flex-shrink: 0; }
-            .print-qr-box .qr-copy { font-size: 13.5px; line-height: 1.45; font-weight: 600; }
-            .print-qr-box .qr-copy strong { color: var(--tm); font-size: 15px; display: block; margin-bottom: 4px; }
-            .print-qr-box .qr-url { color: #475569; font-size: 12px; word-break: break-all; font-weight: 500; margin-top: 6px; }
+            #print-area { display: block !important; width: 100% !important; background: #fff; color: #1e293b; }
+            .print-page-container, .print-pack.print-page-2 {
+                width: 100%; height: 272mm; display: flex; flex-direction: column;
+                box-sizing: border-box; overflow: hidden;
+            }
+            .print-page-container { page-break-after: always; break-after: page; }
+            .print-pack.print-page-2 { page-break-before: always; break-before: page; }
+            .print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 8px; margin-bottom: 8px; flex: 0 0 auto; }
+            .print-header .logo img { height: 34px; object-fit: contain; }
+            .print-header .doc-info { text-align: right; font-size: 12px; color: #475569; line-height: 1.4; }
+            .print-title-section { text-align: center; margin-bottom: 4px; flex: 0 0 auto; }
+            .print-title-section h1 { font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; margin: 0; }
+            .print-title-sub { text-align: center; font-size: 11.5px; color: #475569; font-weight: 600; margin: 0 0 8px; flex: 0 0 auto; }
+            .print-overview-slim { display: flex; justify-content: space-between; gap: 8px; background: #f8fafc !important; border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; font-size: 12px; flex: 0 0 auto; }
+            .print-overview-slim .label { font-weight: 800; color: #004098; margin-right: 4px; }
+            .print-table { width: 100%; flex: 1 1 auto; min-height: 0; border-collapse: collapse; font-size: 12px; table-layout: fixed; border: 2px solid #1e293b; margin-bottom: 8px; }
+            .print-table th, .print-table td { border: 1px solid #1e293b; padding: 5px 8px; vertical-align: top; word-break: keep-all; }
+            .print-table th { background: #f8fafc !important; text-align: center; font-weight: 800; color: #1e293b; font-size: 12.5px; padding: 6px; }
+            .print-table tbody tr { height: 20%; }
+            .print-day-divider td { border-top: 2px solid #1e293b !important; }
+            .print-col-date { width: 14%; text-align: center; font-weight: 800; background: #f8fafc !important; vertical-align: middle; font-size: 12px; line-height: 1.35; }
+            .print-col-desc { width: 68%; }
+            .print-col-meal { width: 18%; vertical-align: middle; }
+            .print-time-flow { margin-bottom: 3px; font-weight: 700; line-height: 1.35; }
+            .print-time-tag { display: inline-block; color: #004098; font-weight: 800; margin-right: 6px; }
+            .print-desc-list { list-style: none; margin: 2px 0 4px; padding: 0 0 0 4px; }
+            .print-desc-list li { position: relative; padding-left: 13px; margin-bottom: 2px; line-height: 1.35; }
+            .print-desc-list li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 4px; color: #004098; }
+            .print-hotel-info { font-size: 12px; color: #0f172a; font-weight: 800; margin-top: 3px; }
+            .print-meal-wrapper { display: flex; flex-direction: column; gap: 6px; justify-content: center; height: 100%; }
+            .print-meal-simple { display: flex; align-items: flex-start; font-size: 12px; line-height: 1.3; }
+            .print-meal-simple strong { color: #004098; margin-right: 4px; width: 22px; flex-shrink: 0; }
+            .print-remarks { font-size: 11px; color: #475569; text-align: right; font-weight: 600; line-height: 1.4; margin: 0 0 6px; flex: 0 0 auto; }
+            .print-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 6px 8px; background: #f8fafc !important; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 11px; margin-bottom: 6px; flex: 0 0 auto; }
+            .print-contacts .pc-role { font-weight: 800; color: #004098; margin-right: 4px; }
+            .print-footer-box { margin-top: 0; padding-top: 6px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: flex-end; flex: 0 0 auto; }
+            .print-brand-link { font-size: 11px; color: #6c757d; }
+            .print-manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 12px; }
+            .print-manager-info .names { color: #0f172a; font-weight: 800; font-size: 12.5px; line-height: 1.45; }
+            .print-pack-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; margin: 4px 0 12px; flex: 1 1 auto; min-height: 0; }
+            .print-pack-card { border: 1.5px solid #1e293b; border-radius: 6px; padding: 14px 16px; }
+            .print-pack-card h2 { font-size: 15px; font-weight: 800; color: #004098; margin: 0 0 10px; }
+            .print-check-item { display: flex; gap: 8px; font-size: 13px; font-weight: 600; margin-bottom: 7px; line-height: 1.4; }
+            .print-check-box { width: 14px; height: 14px; border: 1.5px solid #004098; border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
+            .print-qr-box { display: flex; align-items: center; gap: 18px; padding: 14px 16px; border: 1.5px solid #1e293b; border-radius: 6px; background: #f8fafc !important; flex: 0 0 auto; }
+            .print-qr-box img { width: 32mm; height: 32mm; border: 1px solid #1e293b; background: #fff; }
+            .print-qr-box strong { color: #004098; display: block; margin-bottom: 6px; font-size: 16px; }
+            .print-qr-box p { font-size: 13px; line-height: 1.45; margin: 0 0 6px; font-weight: 600; }
+            .print-qr-url { color: #475569; font-size: 12.5px; }
+            .print-checkin-box { border: 1.5px solid #1e293b; border-radius: 6px; padding: 10px 12px; margin: 0 0 10px; flex: 0 0 auto; }
+            .print-checkin-box h2 { font-size: 15px; font-weight: 800; color: #004098; margin: 0 0 6px; }
+            .print-checkin-box p { font-size: 12px; line-height: 1.45; margin: 0 0 3px; }
         }
+
     </style>
 </head>
 <body class="antialiased relative tm-secure-select">
@@ -326,192 +316,209 @@
 
     <main>
         <div id="print-area">
-            <div class="print-page">
-            <div class="print-header-top">
-                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker">
-                <div class="print-doc-no">문서번호: TM-270111-CLARK · 1/2</div>
-            </div>
-            <div class="print-title">필리핀 클락 골프 3박 5일 일정표</div>
-            <p class="print-subtitle">※ 항공·숙소·골프장·현지 기상 및 교통 상황에 따라 일정이 조정될 수 있습니다.</p>
-
-            <div class="print-overview">
-                <div><span class="label">일정</span> 2027.01.11(월) ~ 01.15(금) · 3박 5일</div>
-                <div><span class="label">항공</span> 진에어 LJ045 / LJ046</div>
-                <div><span class="label">숙소</span> 쏠스테이 풀빌라 (1인1실)</div>
-                <div><span class="label">인원</span> 4인 단독 · 4싱글</div>
-            </div>
-
-            <table class="tm-table">
-                <thead><tr><th class="tm-col-date">일자/지역</th><th class="tm-col-desc">상세 일정</th><th class="tm-col-meal">식사/숙박</th></tr></thead>
-                <tbody>
-                    <tr class="tm-day-divider">
-                        <td class="tm-col-date">1일차<br><span class="text-[9px] text-slate-500 font-normal">1/11(월)</span><br><br>인천<br>클락</td>
-                        <td class="tm-col-desc">
-                            <div class="tm-time-flow"><span class="tm-time-tag">야간</span> 인천 출발 → 클락 도착 · 가이드 미팅</div>
-                            <ul class="tm-desc-list">
-                                <li><strong>[21:35]</strong> 진에어 LJ045 인천 출발</li>
-                                <li><strong>[00:45(+1)]</strong> 클락국제공항 도착 · <strong>현지 가이드 미팅</strong></li>
-                                <li>숙소 이동 · 체크인 · 휴식</li>
-                            </ul>
-                            <hr class="tm-hotel-divider"><div class="tm-hotel-info">🏡 쏠스테이 풀빌라 (파란가든) · 4싱글(1인1실)</div>
-                        </td>
-                        <td class="tm-col-meal">
-                            <div class="tm-meal-wrapper">
-                                <div class="tm-meal-simple"><strong>조</strong> 개별</div>
-                                <div class="tm-meal-simple"><strong>중</strong> 불포함</div>
-                                <div class="tm-meal-simple"><strong>석</strong> 불포함</div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="tm-day-divider">
-                        <td class="tm-col-date">2일차<br><span class="text-[9px] text-slate-500 font-normal">1/12(화)</span><br><br>클락</td>
-                        <td class="tm-col-desc">
-                            <div class="tm-time-flow"><span class="tm-time-tag">골프</span> 미모사 플러스 11:00</div>
-                            <ul class="tm-desc-list">
-                                <li>숙소 조식 후 이동 (약 20~30분)</li>
-                                <li><strong>[11:00]</strong> <strong>미모사 플러스 골프</strong> 18홀 · 클락 프리포트 (그린피·캐디피·전동카 포함 안내)</li>
-                                <li>숙소 복귀 · 자유시간</li>
-                            </ul>
-                            <hr class="tm-hotel-divider"><div class="tm-hotel-info">🏡 전일정 (3박) 숙박 — 동일 숙소 연박</div>
-                        </td>
-                        <td class="tm-col-meal">
-                            <div class="tm-meal-wrapper">
-                                <div class="tm-meal-simple"><strong>조</strong> <span class="tm-highlight">포함</span></div>
-                                <div class="tm-meal-simple"><strong>중</strong> 불포함</div>
-                                <div class="tm-meal-simple"><strong>석</strong> 불포함</div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="tm-day-divider">
-                        <td class="tm-col-date">3일차<br><span class="text-[9px] text-slate-500 font-normal">1/13(수)</span><br><br>클락</td>
-                        <td class="tm-col-desc">
-                            <div class="tm-time-flow"><span class="tm-time-tag">골프</span> 프라데라 베르데 10:12</div>
-                            <ul class="tm-desc-list">
-                                <li>숙소 조식 후 이동 (루바오 · 약 1시간 내외)</li>
-                                <li><strong>[10:12]</strong> <strong>프라데라 베르데 골프</strong> 18홀 · 팜팡가 루바오</li>
-                                <li>숙소 복귀 · 자유시간</li>
-                            </ul>
-                        </td>
-                        <td class="tm-col-meal">
-                            <div class="tm-meal-wrapper">
-                                <div class="tm-meal-simple"><strong>조</strong> <span class="tm-highlight">포함</span></div>
-                                <div class="tm-meal-simple"><strong>중</strong> 불포함</div>
-                                <div class="tm-meal-simple"><strong>석</strong> 불포함</div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="tm-day-divider">
-                        <td class="tm-col-date">4일차<br><span class="text-[9px] text-slate-500 font-normal">1/14(목)</span><br><br>클락</td>
-                        <td class="tm-col-desc">
-                            <div class="tm-time-flow"><span class="tm-time-tag">골프·출국준비</span> 루이시타 10:56 · 공항 이동</div>
-                            <ul class="tm-desc-list">
-                                <li>숙소 조식 후 이동 (타를락 · 약 1시간 내외)</li>
-                                <li><strong>[10:56]</strong> <strong>루이시타 골프 &amp; 컨트리클럽</strong> 18홀 · 타를락 산미겔</li>
-                                <li>숙소 정리 · 전용밴으로 클락공항 이동 (심야 LJ046 · 이동 시각·체크아웃 포함 여부는 담당자 안내)</li>
-                            </ul>
-                        </td>
-                        <td class="tm-col-meal">
-                            <div class="tm-meal-wrapper">
-                                <div class="tm-meal-simple"><strong>조</strong> <span class="tm-highlight">포함</span></div>
-                                <div class="tm-meal-simple"><strong>중</strong> 불포함</div>
-                                <div class="tm-meal-simple"><strong>석</strong> 불포함</div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr class="tm-day-divider">
-                        <td class="tm-col-date">5일차<br><span class="text-[9px] text-slate-500 font-normal">1/15(금)</span><br><br>클락<br>인천</td>
-                        <td class="tm-col-desc">
-                            <div class="tm-time-flow"><span class="tm-time-tag">새벽</span> 출국 · 인천 도착</div>
-                            <ul class="tm-desc-list">
-                                <li><strong>[02:00]</strong> 진에어 LJ046 클락 출발 · 무료 기내식 없음</li>
-                                <li><strong>[06:55]</strong> 인천공항 도착 · 입국 후 해산</li>
-                            </ul>
-                        </td>
-                        <td class="tm-col-meal">
-                            <div class="tm-meal-wrapper">
-                                <div class="tm-meal-simple"><strong>조</strong> 불포함</div>
-                                <div class="tm-meal-simple"><strong>중</strong> —</div>
-                                <div class="tm-meal-simple"><strong>석</strong> —</div>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p class="print-remarks">포함: 항공·TAX, 숙소(4싱글·1인1실), 조식, 현지인 가이드, 골프(그린피+캐디피+전동카), 컨슈머블, 전용밴 · 불포함: 캐디팁(18홀 $3·3라운드 $9/인 안내), 골프장 보험료, 중식·석식, 여행자보험(개별 가입)</p>
-            <p class="print-remarks">항공은 FIT 실시간 기준으로 예약 시점에 따라 변동될 수 있습니다.</p>
-
-            <div class="print-contacts">
-                <span><span class="pc-role">담당</span> 조혁 이사 010-4249-4026</span>
-                <span><span class="pc-role">총괄</span> 이재명 010-9443-7881</span>
-                <span><span class="pc-role">사무실</span> 033-562-2551</span>
-                <span><span class="pc-role">현지가이드</span> 미정</span>
-            </div>
-
-            <div class="print-credit">
-                <p class="print-credit-text">[System Powered by TOURMAKER] 본 스마트 가이드북은 <strong>투어메이커</strong>의 기획과 트래블 테크 기술로 제작되었습니다.</p>
-            </div>
-            </div>
-
-            <div class="print-page print-page-2">
-                <div class="print-header-top">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker">
-                    <div class="print-doc-no">문서번호: TM-270111-CLARK · 2/2</div>
+            <div class="print-page-container">
+                <div class="print-header">
+                    <div class="logo"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="투어메이커 로고"></div>
+                    <div class="doc-info">문서번호: TM-270111-CLARK<br>1 / 2</div>
                 </div>
-                <div class="print-title">출발 전 준비물 &amp; 스마트 가이드북</div>
-                <p class="print-subtitle">※ 클락 골프 일정에 맞춰 체크하고, QR로 스마트 가이드북을 열어 주세요.</p>
-                <div class="print-overview">
-                    <div><span class="label">일정</span> 2027.01.11(월) ~ 01.15(금)</div>
-                    <div><span class="label">항공</span> 진에어 LJ045 / LJ046</div>
-                    <div><span class="label">숙소</span> 쏠스테이 풀빌라 (4싱글)</div>
-                    <div><span class="label">인원</span> 4인 단독 · 4싱글</div>
+                <div class="print-title-section"><h1>필리핀 클락 골프 3박 5일 일정표</h1></div>
+                <p class="print-title-sub">항공·숙소·골프장·현지 기상 및 교통 상황에 따라 일정이 조정될 수 있습니다</p>
+                <div class="print-overview-slim">
+                    <div><span class="label">행사기간</span>2027. 01. 11 (월) ~ 01. 15 (금)</div>
+                    <div><span class="label">이용항공</span>진에어 LJ045 / LJ046</div>
+                    <div><span class="label">숙소</span>쏠스테이 풀빌라 · 1인1실</div>
                 </div>
-                <div class="print-checklist">
-                    <h2>□ 필리핀 클락 골프 출발 전 준비물</h2>
-                    <div class="print-checklist-grid">
-                        <div class="print-check-item"><span class="print-check-box"></span>여권 원본 (귀국일 기준 유효기간 6개월 이상)</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>여권 사본 (가방·객실 분리 보관)</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>필리핀 <strong>eTravel</strong> · 1/9(토) 오전 이후 등록 · QR 사진 저장</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>해외겸용 카드 · 소액 페소 환전 (담당자 안내)</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>골프복·골프화 · 모자 · 선글라스 · 썬크림</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>골프 장갑 · 양말 · 우천 대비 우비/밀착모자</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>1월 건기 — 통풍 옷차림 + 얇은 겉옷</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>상비약·복용약·지사제·멀미약</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>멀티 어댑터 (필리핀 220V · A/B/C형)</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>보조배터리 (투명 지퍼백·절연테이프 / 기내 직접 휴대)</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>해외 로밍/eSIM · 담당자 연락처 저장</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>여행자보험 증권(모바일) · 항공 E-티켓 캡처</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>인천공항 · 출발 최소 2시간 전 도착 권장</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>캐디팁 18홀 $3 (3라운드 $9/인) · 중식·석식 불포함</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>진에어 위탁 15kg 합산(골프백 포함) · 초과 시 항공사 요금</div>
-                        <div class="print-check-item"><span class="print-check-box"></span>여행자보험 개별 가입 증권(상품 불포함)</div>
-                    </div>
-                </div>
-                <div class="print-checklist">
-                    <h2>✈ 진에어 국제선 온라인 체크인 · 보조배터리 요약</h2>
-                    <ul class="print-note-list" style="margin:0;">
-                        <li>항공권은 <strong>발권되어 있습니다.</strong> 진에어 홈페이지·앱에서 온라인 체크인(통상 출발 <strong>48시간 전</strong> 오픈 · 가는 편·오는 편 각각)과 잔여 좌석 선택을 진행해 주세요. 공항 카운터에서 일행 여권을 함께 제시하면 인접 좌석 배정에 도움이 됩니다.</li>
-                        <li><strong>보조배터리·전자담배</strong> : 위탁 금지 · 기내 사용·충전 금지 · 선반 보관 불가 · 절연테이프/비닐백 · 1인 최대 2개 · 160Wh 초과 불가</li>
-                    </ul>
-                </div>
-                <div class="print-qr-box">
-                    <img src="assets/images/guidebook-qr.png" alt="스마트 가이드북 QR">
-                    <div class="qr-copy">
-                        <strong>스마트 가이드북 · eTravel 안내</strong>
-                        QR로 실시간 날씨, 동선, 체크리스트를 확인하세요. eTravel은 <strong>etravel.gov.ph</strong>에서 <strong>1/9(토) 오전 이후</strong> 등록하고 QR을 사진으로 저장합니다.
-                        <div class="qr-url">https://indadady.github.io/270111_Clark/</div>
-                    </div>
+                <table class="print-table">
+                    <thead>
+                        <tr>
+                            <th class="print-col-date">일자</th>
+                            <th class="print-col-desc">상세 일정 및 동선</th>
+                            <th class="print-col-meal">식사</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="print-day-divider">
+                            <td class="print-col-date"><strong>1일차</strong><br>1/11 (월)<br>인천<br>클락</td>
+                            <td class="print-col-desc">
+                                <div class="print-time-flow"><span class="print-time-tag">야간</span> 인천 출발 → 클락 도착 · 가이드 미팅</div>
+                                <ul class="print-desc-list">
+                                    <li><strong>[21:35]</strong> 진에어 LJ045 인천 출발</li>
+                                    <li><strong>[00:45(+1)]</strong> 클락국제공항 도착 · 현지 가이드 미팅</li>
+                                    <li>숙소 이동 · 체크인 · 휴식</li>
+                                </ul>
+                                <div class="print-hotel-info">호텔명 : 쏠스테이 풀빌라 (파란가든) · 1인1실</div>
+                            </td>
+                            <td class="print-col-meal">
+                                <div class="print-meal-wrapper">
+                                    <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">개별</div></div>
+                                    <div class="print-meal-simple"><strong>중:</strong><div class="print-meal-menu">불포함</div></div>
+                                    <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">불포함</div></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="print-day-divider">
+                            <td class="print-col-date"><strong>2일차</strong><br>1/12 (화)<br>클락</td>
+                            <td class="print-col-desc">
+                                <div class="print-time-flow"><span class="print-time-tag">골프</span> 미모사 플러스 11:00</div>
+                                <ul class="print-desc-list">
+                                    <li>숙소 조식 후 이동 (약 20~30분)</li>
+                                    <li><strong>[11:00]</strong> 미모사 플러스 골프 18홀 · 클락 프리포트</li>
+                                    <li>숙소 복귀 · 자유시간</li>
+                                </ul>
+                                <div class="print-hotel-info">호텔명 : 쏠스테이 풀빌라 · 전일정 연박</div>
+                            </td>
+                            <td class="print-col-meal">
+                                <div class="print-meal-wrapper">
+                                    <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">포함</div></div>
+                                    <div class="print-meal-simple"><strong>중:</strong><div class="print-meal-menu">불포함</div></div>
+                                    <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">불포함</div></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="print-day-divider">
+                            <td class="print-col-date"><strong>3일차</strong><br>1/13 (수)<br>클락</td>
+                            <td class="print-col-desc">
+                                <div class="print-time-flow"><span class="print-time-tag">골프</span> 프라데라 베르데 10:12</div>
+                                <ul class="print-desc-list">
+                                    <li>숙소 조식 후 이동 (루바오 · 약 1시간 내외)</li>
+                                    <li><strong>[10:12]</strong> 프라데라 베르데 골프 18홀 · 팜팡가 루바오</li>
+                                    <li>숙소 복귀 · 자유시간</li>
+                                </ul>
+                                <div class="print-hotel-info">호텔명 : 쏠스테이 풀빌라 · 전일정 연박</div>
+                            </td>
+                            <td class="print-col-meal">
+                                <div class="print-meal-wrapper">
+                                    <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">포함</div></div>
+                                    <div class="print-meal-simple"><strong>중:</strong><div class="print-meal-menu">불포함</div></div>
+                                    <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">불포함</div></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="print-day-divider">
+                            <td class="print-col-date"><strong>4일차</strong><br>1/14 (목)<br>클락</td>
+                            <td class="print-col-desc">
+                                <div class="print-time-flow"><span class="print-time-tag">골프</span> 루이시타 10:56 · 공항 이동</div>
+                                <ul class="print-desc-list">
+                                    <li>숙소 조식 후 이동 (타를락 · 약 1시간 내외)</li>
+                                    <li><strong>[10:56]</strong> 루이시타 골프 &amp; 컨트리클럽 18홀</li>
+                                    <li>숙소 정리 후 전용밴으로 클락공항 이동</li>
+                                </ul>
+                            </td>
+                            <td class="print-col-meal">
+                                <div class="print-meal-wrapper">
+                                    <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">포함</div></div>
+                                    <div class="print-meal-simple"><strong>중:</strong><div class="print-meal-menu">불포함</div></div>
+                                    <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">불포함</div></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="print-day-divider">
+                            <td class="print-col-date"><strong>5일차</strong><br>1/15 (금)<br>클락<br>인천</td>
+                            <td class="print-col-desc">
+                                <div class="print-time-flow"><span class="print-time-tag">새벽</span> 출국 · 인천 도착</div>
+                                <ul class="print-desc-list">
+                                    <li><strong>[02:00]</strong> 진에어 LJ046 클락 출발</li>
+                                    <li><strong>[06:55]</strong> 인천공항 도착 · 입국 후 해산</li>
+                                </ul>
+                            </td>
+                            <td class="print-col-meal">
+                                <div class="print-meal-wrapper">
+                                    <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">불포함</div></div>
+                                    <div class="print-meal-simple"><strong>중:</strong><div class="print-meal-menu">-</div></div>
+                                    <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">-</div></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="print-remarks">
+                    ※ 상기 일정은 항공·골프장 예약 및 현지 기상·교통 사정에 따라 변경될 수 있습니다.<br>
+                    ※ 포함: 항공, 숙소(1인1실), 조식, 현지인 가이드, 골프, 전용밴. 불포함: 캐디팁, 골프장 보험료, 중식·석식, 여행자보험.
                 </div>
                 <div class="print-contacts">
-                    <span><span class="pc-role">담당</span> 조혁 이사 010-4249-4026</span>
-                    <span><span class="pc-role">총괄</span> 이재명 010-9443-7881</span>
-                    <span><span class="pc-role">현지가이드</span> 미정</span>
+                    <span><span class="pc-role">담당</span>조혁 이사 010-4249-4026</span>
+                    <span><span class="pc-role">대표</span>이재명 010-9443-7881</span>
+                    <span><span class="pc-role">사무실</span>033-562-2551</span>
+                    <span><span class="pc-role">현지가이드</span><span data-tm-local-guide>미정</span></span>
                 </div>
-                <div class="print-credit">
-                    <p class="print-credit-text">[System Powered by TOURMAKER] 본 스마트 가이드북은 <strong>투어메이커</strong>의 기획과 트래블 테크 기술로 제작되었습니다.</p>
+                <div class="print-footer-box">
+                    <div class="print-brand-link">[System Powered by TOURMAKER]</div>
+                    <div class="print-manager-info">
+                        <div class="names">담당자 : 조혁 이사 010-4249-4026<br>대표 : 이재명 010-9443-7881<br>사무실 033-562-2551</div>
+                    </div>
+                </div>
+            </div>
+            <div class="print-pack print-page-2">
+                <div class="print-header">
+                    <div class="logo"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="투어메이커 로고"></div>
+                    <div class="doc-info">문서번호: TM-270111-CLARK<br>2 / 2</div>
+                </div>
+                <div class="print-title-section"><h1>출발 전 준비물</h1></div>
+                <p class="print-title-sub">스마트 가이드북과 함께 챙겨 주세요</p>
+                <div class="print-overview-slim">
+                    <div><span class="label">행사기간</span>2027. 01. 11 (월) ~ 01. 15 (금)</div>
+                    <div><span class="label">이용항공</span>진에어 LJ045 / LJ046</div>
+                    <div><span class="label">숙소</span>쏠스테이 풀빌라 · 1인1실</div>
+                </div>
+                <div class="print-pack-grid">
+                    <div class="print-pack-card">
+                        <h2>서류·출국</h2>
+                        <div class="print-check-item"><span class="print-check-box"></span>여권 원본 (귀국일 기준 6개월 이상)</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>여권 사본 · eTravel QR</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>항공 E-티켓 · 여행자보험</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>해외겸용 카드</div>
+                    </div>
+                    <div class="print-pack-card">
+                        <h2>골프·의류</h2>
+                        <div class="print-check-item"><span class="print-check-box"></span>골프복 · 골프화 · 모자</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>장갑 · 양말 · 우천 대비 옷</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>1월 통풍 옷 · 얇은 겉옷</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>선글라스 · 썬크림</div>
+                    </div>
+                    <div class="print-pack-card">
+                        <h2>건강·전자기기</h2>
+                        <div class="print-check-item"><span class="print-check-box"></span>상비약 · 멀미약</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>충전기 · 보조배터리 (기내 휴대)</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>멀티 어댑터</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>로밍 또는 eSIM</div>
+                    </div>
+                    <div class="print-pack-card">
+                        <h2>이번 일정</h2>
+                        <div class="print-check-item"><span class="print-check-box"></span>진에어 위탁 15kg 합산 (골프백 포함)</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>캐디팁 · 중식·석식은 현장 안내</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>인천공항 출발 2시간 전 도착</div>
+                        <div class="print-check-item"><span class="print-check-box"></span>담당자 연락처 저장</div>
+                    </div>
+                </div>
+                <div class="print-checkin-box">
+                    <h2>좌석·체크인 · 보조배터리</h2>
+                    <p>항공권 발권(E-티켓 발행) 완료 후 준비합니다. 진에어 국제선 온라인 체크인은 가는 편·오는 편 각각 출발 48시간 전부터입니다.</p>
+                    <p>가는 편 LJ045 1/11(월) 21:35 · 온라인 체크인 1/9(토) 21:35부터. 오는 편 LJ046 1/15(금) 02:00 클락 출발 · 온라인 체크인 1/13(수) 02:00부터(클락 시각).</p>
+                    <p>온라인에서 남은 좌석을 고르고, 공항 카운터에서 일행 여권을 함께 보여 주시면 이웃 좌석을 요청할 수 있습니다.</p>
+                    <p>보조배터리·전자담배는 기내 휴대, 위탁 금지, 선반 보관 불가. 항공사 정책과 당일 공항 사정에 따라 달라질 수 있습니다.</p>
+                </div>
+                <div class="print-qr-box">
+                    <img src="assets/images/guidebook-qr.png" alt="스마트 가이드북 QR코드" width="128" height="128">
+                    <div>
+                        <strong>스마트 가이드북 · eTravel</strong>
+                        <p>QR로 가이드북을 열고, eTravel은 1/9(토) 오전 이후 등록해 QR을 저장해 주세요.</p>
+                        <div class="print-qr-url">https://indadady.github.io/270111_Clark/</div>
+                    </div>
+                </div>
+                <div class="print-contacts" style="margin-top:12px">
+                    <span><span class="pc-role">담당</span>조혁 이사 010-4249-4026</span>
+                    <span><span class="pc-role">대표</span>이재명 010-9443-7881</span>
+                    <span><span class="pc-role">현지가이드</span><span data-tm-local-guide>미정</span></span>
+                </div>
+                <div class="print-footer-box">
+                    <div class="print-brand-link">[System Powered by TOURMAKER]</div>
+                    <div class="print-manager-info">
+                        <div class="names">담당자 : 조혁 이사 010-4249-4026<br>대표 : 이재명 010-9443-7881<br>사무실 033-562-2551</div>
+                    </div>
                 </div>
             </div>
         </div>
+
 
         <section id="home" class="hero-bg min-h-[72vh] md:min-h-[88vh] flex items-center justify-center text-center px-4 py-12 md:py-16 relative">
             <div class="animate-fade-in-up text-white z-10 w-full max-w-5xl flex flex-col items-center">
@@ -536,8 +543,8 @@
                         <p class="text-xs md:text-sm font-bold text-white leading-snug mt-0.5">쏠스테이</p>
                     </div>
                     <div class="bg-black/35 border border-white/15 rounded-2xl px-3 py-2.5 backdrop-blur-sm ring-1 ring-emerald-300/40">
-                        <p class="text-[10px] font-bold text-emerald-200 tracking-wide">인원</p>
-                        <p class="text-xs md:text-sm font-bold text-white leading-snug mt-0.5">4인 단독 · 4싱글</p>
+                        <p class="text-[10px] font-bold text-emerald-200 tracking-wide">객실</p>
+                        <p class="text-xs md:text-sm font-bold text-white leading-snug mt-0.5">1인1실</p>
                     </div>
                 </div>
                 <div class="mt-8 animate-bounce">
@@ -584,15 +591,15 @@
                 <div class="grid md:grid-cols-3 gap-4 text-sm mb-4">
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
                         <h4 class="font-bold text-tm mb-2">구성 요약</h4>
-                        <p class="text-slate-600 leading-relaxed">4인 단독 · 4싱글(1인1실) · 진에어 직항 · 전용밴 · 쏠스테이 풀빌라</p>
+                        <p class="text-slate-600 leading-relaxed">1인1실 · 진에어 직항 · 전용밴 · 쏠스테이 풀빌라</p>
                     </div>
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
                         <h4 class="font-bold text-tm mb-2">포함 안내</h4>
-                        <p class="text-slate-600 leading-relaxed">항공·TAX, 숙소(4싱글), 조식, 현지인 가이드, 골프(그린피+캐디피+전동카), 컨슈머블, 전용밴</p>
+                        <p class="text-slate-600 leading-relaxed">항공·TAX, 숙소(1인1실), 조식, 현지인 가이드, 골프(그린피+캐디피+전동카), 컨슈머블, 전용밴</p>
                     </div>
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
                         <h4 class="font-bold text-rose-700 mb-2">불포함 안내</h4>
-                        <p class="text-slate-600 leading-relaxed">캐디팁(18홀 $3 · 3R $9/인), 골프장 보험료, 중식·석식, 여행자보험(개별 가입), 개인경비</p>
+                        <p class="text-slate-600 leading-relaxed">캐디팁, 골프장 보험료, 중식·석식, 여행자보험(개별 가입), 개인경비</p>
                     </div>
                 </div>
                 <p class="text-xs text-slate-500 text-center">항공은 FIT 실시간 기준 · 예약 시점에 따라 변동될 수 있습니다. 취소·변경·환불은 항공·숙소·골프장 규정에 따르며 담당자가 안내합니다.</p>
@@ -634,7 +641,7 @@
                     <div class="bg-white rounded-2xl border border-slate-200 p-5">
                         <h4 class="font-bold text-slate-800 mb-2">캐디팁 · 현장 부대비용</h4>
                         <ul class="text-slate-600 space-y-2 text-xs md:text-sm leading-relaxed">
-                            <li>· 캐디팁 안내: <strong>18홀 $3</strong> · 3라운드 합계 <strong>$9/인</strong> (견적 기준 · 일정 불포함)</li>
+                            <li>· 캐디팁은 현장 안내이며 일정에 포함되지 않습니다.</li>
                             <li>· 골프장별 <strong>보험료 별도</strong> (현장 안내)</li>
                             <li>· 그린피·캐디피·전동카·컨슈머블은 포함 안내</li>
                         </ul>
@@ -644,7 +651,7 @@
                         <ul class="text-slate-600 space-y-2 text-xs md:text-sm leading-relaxed">
                             <li>· 국제선 무료 위탁 <strong>15kg</strong> (3변 합 203cm)</li>
                             <li>· 골프백은 별도 스포츠 요금 없이 <strong>위탁 무게에 합산</strong></li>
-                            <li>· 골프백+캐리어는 15kg을 거의 채움 · 초과 시 동남아 구간 참고 요금 사전 약 ₩65,000/5kg · 공항 약 ₩90,000/5kg (항공사 공지 재확인)</li>
+                            <li>· 골프백과 캐리어는 위탁 무게에 합산됩니다. 초과 여부는 항공사 공지를 출국 전에 다시 확인해 주세요.</li>
                         </ul>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 p-5">
@@ -699,7 +706,7 @@
                 <div class="text-center mb-8">
                     <span class="inline-block bg-tm text-white text-xs px-3 py-1 rounded-full font-bold shadow-sm mb-3">JIN AIR · INTERNATIONAL</span>
                     <h2 class="text-2xl md:text-3xl font-bold text-slate-800">진에어 사전좌석 · 온라인 체크인 안내</h2>
-                    <p class="text-slate-600 mt-2 text-sm">항공권은 발권되어 있습니다. 진에어 홈페이지·앱에서 온라인 체크인과 좌석 선택을 진행해 주세요.</p>
+                    <p class="text-slate-600 mt-2 text-sm">항공권 발권(E-티켓 발행) 완료 후 진에어 홈페이지·앱에서 온라인 체크인과 좌석 선택을 진행해 주세요.</p>
                 </div>
                 <div class="bg-white rounded-3xl shadow-md border border-sky-100 p-6 md:p-8 mb-5">
                     <div class="grid sm:grid-cols-2 gap-3 mb-5">
@@ -742,7 +749,7 @@
                     <h3 class="font-extrabold text-slate-800 text-base md:text-lg mb-3"><i class="fa-solid fa-golf-ball-tee text-tm mr-2"></i>진에어 골프백 · 위탁 수하물</h3>
                     <ul class="text-sm text-slate-700 space-y-2 leading-relaxed">
                         <li>국제선 무료 위탁 <strong>15kg</strong> (3변 합 203cm) · 골프백은 별도 스포츠 요금 없이 이 무게에 <strong>합산</strong></li>
-                        <li>골프백+캐리어 조합은 15kg을 거의 채우는 경우가 많습니다. 초과 시 동남아 구간 참고: 사전 약 ₩65,000/5kg · 공항 약 ₩90,000/5kg</li>
+                        <li>골프백과 캐리어는 위탁 무게에 합산됩니다. 초과 여부는 항공사 공지를 출국 전에 다시 확인해 주세요.</li>
                         <li class="text-xs text-slate-500">※ 요금·규정은 항공사 공지·발권 운임에 따라 달라질 수 있으니 출국 전 재확인해 주세요.</li>
                     </ul>
                 </div>
@@ -809,7 +816,7 @@
                                 <p class="text-sm text-slate-500 mt-1">진에어 앱에서 온라인 체크인 · eTravel QR 사진 준비</p>
                             </div>
                             <div><h4 class="font-bold">00:45(+1) 클락 도착 · 가이드 미팅</h4><p class="text-sm text-slate-500 mt-1">현지 로컬 가이드 미팅 후 전용밴 이동</p></div>
-                            <div><h4 class="font-bold">숙소 이동 · 체크인 · 휴식</h4><p class="text-sm text-slate-500 mt-1">4싱글(1인1실) 쏠스테이 풀빌라 안내</p></div>
+                            <div><h4 class="font-bold">숙소 이동 · 체크인 · 휴식</h4><p class="text-sm text-slate-500 mt-1">1인1실 쏠스테이 풀빌라 안내</p></div>
                         </div>
                         <div class="flex flex-wrap gap-2 mt-6 text-xs font-bold">
                             <span class="bg-slate-100 text-slate-500 px-2 py-1 rounded">조: 개별</span>
@@ -898,7 +905,7 @@
             <div class="container mx-auto px-4 max-w-5xl">
                 <div class="text-center mb-8">
                     <h2 class="text-3xl font-bold text-slate-800">숙박 안내</h2>
-                    <p class="text-slate-500 text-sm mt-2">전일정 (3박) · 4인 단독 · 4싱글(1인1실) · 쏠스테이 풀빌라</p>
+                    <p class="text-slate-500 text-sm mt-2">전일정 (3박) · 1인1실 · 쏠스테이 풀빌라</p>
                 </div>
                 <article class="bg-slate-50 rounded-3xl border border-slate-200 overflow-hidden shadow-sm mb-6 md:mb-8">
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-1 p-1">
@@ -1099,7 +1106,7 @@
                         <div class="contact-row"><span class="contact-badge">담당</span><div><p class="font-bold">조혁 이사</p><a href="tel:01042494026" class="text-blue-200 font-bold">010-4249-4026</a></div></div>
                         <div class="contact-row"><span class="contact-badge">총괄</span><div><p class="font-bold">이재명 대표</p><a href="tel:01094437881" class="text-blue-200 font-bold">010-9443-7881</a></div></div>
                         <div class="contact-row"><span class="contact-badge">사무실</span><div><p class="font-bold">투어메이커</p><a href="tel:0335622551" class="text-blue-200 font-bold">033-562-2551</a></div></div>
-                        <div class="contact-row"><span class="contact-badge">현지</span><div><p class="font-bold">현지 가이드 · 미정</p></div></div>
+                        <div class="contact-row"><span class="contact-badge">현지</span><div><p class="font-bold" data-tm-local-guide>현지 가이드 · 미정</p></div></div>
                     </div>
                     <div class="bg-white p-8 rounded-3xl border shadow-md space-y-3">
                         <h4 class="font-bold text-rose-800 mb-1">안전 · 긴급 연락</h4>
@@ -1948,7 +1955,7 @@
             '여행자보험 개별 가입 증권(모바일) · 항공 E-티켓 캡처',
             '진에어 위탁 15kg 합산 확인 (골프백+캐리어)',
             '인천공항 · 출발 최소 2시간 전 도착 권장',
-            '캐디팁 18홀 $3 (3라운드 $9/인 · 불포함)',
+            '캐디팁 (일정 불포함 · 현장 안내)',
             '중식·석식 (일정 불포함 · 개별 또는 현지 안내)'
         ];
         function renderChecklist() {
@@ -2244,5 +2251,82 @@
             }
         })();
     </script>
+<script>
+(function applyLocalGuidePrivacy() {
+    function guidebookToday() {
+        if (typeof getGuidebookToday === "function") return getGuidebookToday();
+        var q = new URLSearchParams(location.search).get("test_date");
+        if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+        if (typeof TEST_DATE === "string" && TEST_DATE) return TEST_DATE;
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+    }
+    function placeholder(text) {
+        var t = String(text || "").replace(/\s+/g, " ").trim();
+        if (!t) return true;
+        if (/\d{2,}/.test(t)) return false;
+        return /미정|추후|별도 안내|해당 없음/.test(t);
+    }
+    function maskElement(el) {
+        var links = [];
+        if (el.matches && el.matches("a[href]")) links.push(el);
+        el.querySelectorAll("a[href]").forEach(function(a) { links.push(a); });
+        links.forEach(function(a) {
+            var href = a.getAttribute("href") || "";
+            if (/^(tel|sms):/i.test(href)) {
+                a.removeAttribute("href");
+                a.removeAttribute("onclick");
+            }
+        });
+        el.textContent = "****";
+        el.removeAttribute("data-tm-local-phone");
+        el.removeAttribute("data-tm-local-name");
+        el.removeAttribute("title");
+        el.removeAttribute("aria-label");
+    }
+    function run() {
+        var end = (typeof EVENT_END === "string" && EVENT_END) ? EVENT_END : "";
+        if (!end || guidebookToday() <= end) return;
+        var secrets = [];
+        document.querySelectorAll("[data-tm-local-guide]").forEach(function(el) {
+            var phone = el.getAttribute("data-tm-local-phone") || "";
+            var name = el.getAttribute("data-tm-local-name") || "";
+            var href = el.getAttribute("href") || "";
+            var text = el.textContent || "";
+            if (phone) secrets.push(phone);
+            if (name) secrets.push(name);
+            var hasSecret = !!(phone || name || /(?:tel|sms):/i.test(href) || /\d{3,}/.test(text + " " + href));
+            if (!hasSecret && placeholder(text)) return;
+            maskElement(el);
+        });
+        if (!secrets.length) return;
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+            var value = node.nodeValue || "";
+            var next = value;
+            secrets.forEach(function(secret) {
+                if (!secret || secret.length < 2) return;
+                next = next.split(secret).join("****");
+                var digits = secret.replace(/\D/g, "");
+                if (digits.length >= 8) next = next.split(digits).join("****");
+            });
+            if (next !== value) node.nodeValue = next;
+        }
+        document.querySelectorAll("a[href]").forEach(function(a) {
+            var href = a.getAttribute("href") || "";
+            secrets.forEach(function(secret) {
+                var digits = String(secret).replace(/\D/g, "");
+                if (digits.length >= 8 && href.replace(/\D/g, "").indexOf(digits) !== -1) {
+                    a.removeAttribute("href");
+                }
+            });
+        });
+    }
+    window.applyLocalGuidePrivacy = run;
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+    else run();
+})();
+
+</script>
 </body>
 </html>

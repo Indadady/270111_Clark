@@ -1,0 +1,30 @@
+name: Mask local guide contacts after the trip
+
+on:
+  schedule:
+    - cron: "10 15 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  mask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mask local guide contacts after return date
+        run: python3 scripts/mask_local_guide.py
+      - name: Commit source cleanup
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "no source change"
+            exit 0
+          fi
+          git config user.name "tourmaker-guidebook"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Mask local guide contacts after the trip"
+          git push
